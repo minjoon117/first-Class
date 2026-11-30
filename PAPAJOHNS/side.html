@@ -13,7 +13,7 @@
 .side-page .menu-list-card .menu-list-img img{object-fit:contain}
 .side-page .menu-list-info{min-height:190px}
 .side-page .menu-list-info p{min-height:44px}
-.side-page .side-add{width:100%;border:0;cursor:pointer}
+.side-page .side-quantity-control{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}.side-page .side-quantity-control button{width:34px;height:32px;border:1px solid #ddd;border-radius:6px;background:#fff;font-size:19px;font-weight:700;cursor:pointer}.side-page .side-quantity-control button:disabled{opacity:.35;cursor:not-allowed}.side-page .side-quantity-control .side-qty{min-width:18px;text-align:center;font-weight:700}.side-page .side-quantity-control .side-add{flex:1;width:auto;height:34px;border:0;border-radius:6px;background:#e60012;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
 .side-page .side-cart-bar{position:fixed;z-index:120;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;box-shadow:0 -5px 20px #00000012;padding:13px 24px}
 .side-page .side-cart-inner{width:min(1100px,100%);margin:auto;display:flex;align-items:center;gap:20px}
 .side-page .side-cart-info{flex:1}
@@ -47,7 +47,7 @@
     <h3>아메리칸 치즈 그라탕 <span class="tag new">NEW</span></h3>
     <p>진한 치즈와 고소한 풍미를 즐길 수 있는 오븐 그라탕 사이드 메뉴</p>
     <div class="menu-list-price"><span>12,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="바베큐립 콤보" data-price="13900">
@@ -56,7 +56,7 @@
     <h3>바베큐립 콤보 <span class="tag new">NEW</span></h3>
     <p>바베큐 로인립의 진한 풍미에 감자청크의 든든함을 더한 아메리칸 스타일 콤보</p>
     <div class="menu-list-price"><span>13,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="메가 초코칩 쿠키" data-price="11500">
@@ -65,7 +65,7 @@
     <h3>메가 초코칩 쿠키 <span class="tag new">NEW</span></h3>
     <p>진한 초코칩을 콕콕 박아 겉바속촉 꾸덕하고 달콤한 메가 사이즈 초코칩 쿠키</p>
     <div class="menu-list-price"><span>11,500원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="더블 초코칩 브라우니" data-price="12900">
@@ -74,7 +74,7 @@
     <h3>더블 초코칩 브라우니 </h3>
     <p>미국 현지 맛 그대로의 진하고 달콤한 초콜릿 맛의 파파존스 베스트 셀러 디저트</p>
     <div class="menu-list-price"><span>12,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="파파스 파스타(미트)" data-price="8900">
@@ -83,7 +83,7 @@
     <h3>파파스 파스타(미트) </h3>
     <p>진한 토마토 베이스의 미트 소스에 버섯과 채소가 어우러진 파스타</p>
     <div class="menu-list-price"><span>8,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="파파스 파스타(화이트)" data-price="8900">
@@ -92,7 +92,7 @@
     <h3>파파스 파스타(화이트) </h3>
     <p>고소한 크림 소스와 짭짤한 베이컨의 조화가 어우러진 파스타</p>
     <div class="menu-list-price"><span>8,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="파파스 파스타(로제)" data-price="8900">
@@ -101,7 +101,7 @@
     <h3>파파스 파스타(로제) </h3>
     <p>부드럽고 상큼한 로제소스에 담백한 그릴드 치킨을 얹은 파스타</p>
     <div class="menu-list-price"><span>8,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="치킨 스트립" data-price="9900">
@@ -110,7 +110,7 @@
     <h3>치킨 스트립 <span class="tag best">BEST</span></h3>
     <p>부드럽고 두툼한 치킨 스트립과 허니 머스타드 소스의 조화가 일품인 사이드 메뉴</p>
     <div class="menu-list-price"><span>9,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="파파스 윙" data-price="9900">
@@ -119,7 +119,7 @@
     <h3>파파스 윙 </h3>
     <p>오븐에 구워 특유의 풍미를 살린 치킨 윙과 봉</p>
     <div class="menu-list-price"><span>9,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="파파 코울슬로" data-price="2400">
@@ -128,7 +128,7 @@
     <h3>파파 코울슬로 </h3>
     <p>양배추에 양파, 당근과 마요네즈 소스가 상큼하게 조화된 채소 샐러드</p>
     <div class="menu-list-price"><span>2,400원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="파파 콘샐러드" data-price="2400">
@@ -137,7 +137,7 @@
     <h3>파파 콘샐러드 </h3>
     <p>톡톡 씹히는 고소한 옥수수에 신선한 채소가 섞인 샐러드</p>
     <div class="menu-list-price"><span>2,400원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="치즈 스틱" data-price="9900">
@@ -146,7 +146,7 @@
     <h3>치즈 스틱 </h3>
     <p>쫄깃한 도우와 깊은 맛의 갈릭소스 모짜렐라 치즈가 어우러진 메뉴</p>
     <div class="menu-list-price"><span>9,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="베이컨 치즈 스틱" data-price="10900">
@@ -155,7 +155,7 @@
     <h3>베이컨 치즈 스틱 </h3>
     <p>치즈스틱에 바삭한 베이컨과 톡톡 터지는 옥수수를 더한 메뉴</p>
     <div class="menu-list-price"><span>10,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article>
 <article class="menu-list-card side-product" data-name="브래드 스틱" data-price="6900">
@@ -164,7 +164,7 @@
     <h3>브래드 스틱 </h3>
     <p>파파존스 도우의 폭신하고 쫄깃한 맛이 살아있는 브래드 스틱</p>
     <div class="menu-list-price"><span>6,900원</span></div>
-    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+    <div class="menu-list-btns"><div class="side-quantity-control"><button type="button" class="side-qty-btn" data-action="minus" aria-label="수량 줄이기">−</button><span class="side-qty">0</span><button type="button" class="side-qty-btn" data-action="plus" aria-label="수량 늘리기">+</button><button type="button" class="side-add">담기</button></div></div>
   </div>
 </article></div></section>
 </main>
@@ -186,17 +186,24 @@
   const countAll=()=>[...selected.values()].reduce((sum,item)=>sum+item.qty,0);
 
   grid.addEventListener('click',e=>{
-    const btn=e.target.closest('.side-add');
-    if(!btn)return;
-    const card=btn.closest('.side-product');
+    const control=e.target.closest('button');
+    if(!control)return;
+    const card=control.closest('.side-product');
+    if(!card)return;
     const name=card.dataset.name;
     const price=Number(card.dataset.price);
-    if(countAll()>=maxCount){toast('사이드 메뉴는 최대 10개까지 담을 수 있습니다.');return;}
     const item=selected.get(name)||{price,qty:0};
-    item.qty++;
-    selected.set(name,item);
+    if(control.classList.contains('side-add')||control.dataset.action==='plus'){
+      if(countAll()>=maxCount){toast('사이드 메뉴는 최대 10개까지 담을 수 있습니다.');return;}
+      item.qty++;
+      selected.set(name,item);
+      if(control.classList.contains('side-add'))toast(name+' 메뉴를 담았습니다.');
+    } else if(control.dataset.action==='minus'){
+      item.qty--;
+      if(item.qty<=0)selected.delete(name);
+      else selected.set(name,item);
+    }
     update();
-    toast(name+' 메뉴를 담았습니다.');
   });
 
   document.getElementById('side-cart-items').addEventListener('click',e=>{
@@ -228,9 +235,13 @@
     list.innerHTML=[...selected].map(([name,item])=>'<div class="side-cart-item"><span>'+name+' · '+won(item.price)+'</span><button type="button" data-action="minus" data-name="'+name+'" aria-label="'+name+' 수량 줄이기">−</button><b>'+item.qty+'</b><button type="button" data-action="plus" data-name="'+name+'" aria-label="'+name+' 수량 늘리기">+</button><button type="button" class="remove" data-name="'+name+'" aria-label="'+name+' 삭제">×</button></div>').join('');
     document.querySelectorAll('.side-product').forEach(card=>{
       const item=selected.get(card.dataset.name);
+      const qty= item ? item.qty : 0;
+      card.querySelector('.side-qty').textContent=qty;
+      card.querySelector('[data-action="minus"]').disabled=qty===0;
+      card.querySelector('[data-action="plus"]').disabled=count>=maxCount; 
       const btn=card.querySelector('.side-add');
       btn.textContent=item?'담김 '+item.qty+'개':'담기';
-      btn.classList.toggle('selected',!!item);
+      btn.disabled=count>=maxCount;
     });
   }
 
