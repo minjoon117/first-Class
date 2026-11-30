@@ -21,6 +21,16 @@
     .order-choice small{margin-left:auto;color:#777}
     .order-choice-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
     .order-choice-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .order-accordion-list{display:grid;gap:10px}
+    .order-accordion{border:1px solid #e5e5e5;border-radius:10px;overflow:hidden}
+    .order-accordion summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 18px;cursor:pointer;font-size:15px}
+    .order-accordion summary::-webkit-details-marker{display:none}
+    .order-accordion summary::after{content:"expand_more";font-family:"Material Symbols Outlined";font-size:22px;margin-left:auto;color:#666;transition:transform .2s}
+    .order-accordion[open] summary::after{transform:rotate(180deg)}
+    .order-accordion summary span{font-size:12px;color:#888;margin-left:4px}
+    .order-accordion[open] summary{border-bottom:1px solid #eee;background:#fafafa}
+    .order-accordion .order-choice-grid{padding:14px}
+    .order-choice-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
     .order-quantity{display:flex;align-items:center;gap:14px}
     .order-quantity button{width:34px;height:34px;border:1px solid #ddd;border-radius:50%;background:#fff;font-size:18px;cursor:pointer}
     .order-quantity strong{min-width:20px;text-align:center}
@@ -131,44 +141,92 @@
       </section>
 
       <section class="order-option-card">
-        <div class="order-option-head"><h2>3. 토핑 추가</h2><span>선택 사항</span></div>
-        <h3 style="font-size:15px;margin:0 0 12px">고기 토핑</h3>
-        <div class="order-choice-grid three">
-          <label class="order-choice"><input type="checkbox" name="topping" value="그릴드 치킨" data-price="1500">그릴드 치킨 <small>+1,500원</small></label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="베이컨" data-price="1500">베이컨 <small>+1,500원</small></label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="비프" data-price="1500">비프 <small>+1,500원</small></label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="이탈리안소시지" data-price="1500">이탈리안소시지 <small>+1,500원</small></label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="페퍼로니" data-price="1500">페퍼로니 <small>+1,500원</small></label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="햄" data-price="1500">햄 <small>+1,500원</small></label>
-        </div>
-        <h3 style="font-size:15px;margin:22px 0 12px">기타 토핑</h3>
-        <div class="order-choice-grid three">
-          <label class="order-choice"><input type="checkbox" name="topping" value="치즈 추가">치즈 추가</label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="버섯 추가">버섯 추가</label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="올리브 추가">올리브 추가</label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="양파 추가">양파 추가</label>
+        <div class="order-option-head"><h2>3. 토핑 추가</h2><span>선택 사항 · 각 +1,500원</span></div>
+        <div class="order-accordion-list">
+          <details class="order-accordion">
+            <summary><b>치즈 토핑</b><span>4종</span></summary>
+            <div class="order-choice-grid two">
+              <label class="order-choice"><input type="checkbox" name="topping" value="2블랜드 치즈" data-price="1500">2블랜드 치즈 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="3블랜드 치즈" data-price="1500">3블랜드 치즈 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="엑스트라 치즈" data-price="1500">엑스트라 치즈 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="체다 치즈" data-price="1500">체다 치즈 <small>+1,500원</small></label>
+            </div>
+          </details>
+          <details class="order-accordion">
+            <summary><b>고기 토핑</b><span>6종</span></summary>
+            <div class="order-choice-grid two">
+              <label class="order-choice"><input type="checkbox" name="topping" value="그릴드 치킨" data-price="1500">그릴드 치킨 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="베이컨" data-price="1500">베이컨 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="비프" data-price="1500">비프 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="이탈리안소시지" data-price="1500">이탈리안소시지 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="페퍼로니" data-price="1500">페퍼로니 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="햄" data-price="1500">햄 <small>+1,500원</small></label>
+            </div>
+          </details>
+          <details class="order-accordion">
+            <summary><b>채소 토핑</b><span>4종</span></summary>
+            <div class="order-choice-grid two">
+              <label class="order-choice"><input type="checkbox" name="topping" value="양송이 버섯" data-price="1500">양송이 버섯 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="양파" data-price="1500">양파 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="토마토" data-price="1500">토마토 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="청피망" data-price="1500">청피망 <small>+1,500원</small></label>
+            </div>
+          </details>
+          <details class="order-accordion">
+            <summary><b>기타 토핑</b><span>6종</span></summary>
+            <div class="order-choice-grid two">
+              <label class="order-choice"><input type="checkbox" name="topping" value="감자" data-price="1500">감자 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="블랙올리브" data-price="1500">블랙올리브 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="콘" data-price="1500">콘 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="파인애플" data-price="1500">파인애플 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="피클" data-price="1500">피클 <small>+1,500원</small></label>
+              <label class="order-choice"><input type="checkbox" name="topping" value="할라페뇨" data-price="1500">할라페뇨 <small>+1,500원</small></label>
+            </div>
+          </details>
         </div>
       </section>
 
       <section class="order-option-card">
-        <div class="order-option-head"><h2>4. 사이드 메뉴</h2><span>선택 사항</span></div>
-        <div class="order-choice-grid three">
-          <label class="order-choice"><input type="checkbox" name="side" value="치즈스틱">치즈스틱</label>
-          <label class="order-choice"><input type="checkbox" name="side" value="파파스 윙">파파스 윙</label>
-          <label class="order-choice"><input type="checkbox" name="side" value="치킨 스트립">치킨 스트립</label>
-          <label class="order-choice"><input type="checkbox" name="side" value="파파콘">파파콘</label>
-          <label class="order-choice"><input type="checkbox" name="side" value="브라우니">브라우니</label>
-          <label class="order-choice"><input type="checkbox" name="side" value="치즈볼">치즈볼</label>
-        </div>
+        <div class="order-option-head"><h2>4. 소스 선택</h2><span>선택 사항</span></div>
+        <details class="order-accordion">
+          <summary><b>소스 및 피클</b><span>7종</span></summary>
+          <div class="order-choice-grid two">
+            <label class="order-choice"><input type="checkbox" name="sauce" value="갈릭 랜치">갈릭 랜치</label>
+            <label class="order-choice"><input type="checkbox" name="sauce" value="갈릭 디핑">갈릭 디핑</label>
+            <label class="order-choice"><input type="checkbox" name="sauce" value="토마토 소스">토마토 소스</label>
+            <label class="order-choice"><input type="checkbox" name="sauce" value="허니머스터드">허니머스터드</label>
+            <label class="order-choice"><input type="checkbox" name="sauce" value="핫소스">핫소스</label>
+            <label class="order-choice"><input type="checkbox" name="sauce" value="불닭소스 스틱">불닭소스 스틱</label>
+            <label class="order-choice"><input type="checkbox" name="sauce" value="프레쉬 피클">프레쉬 피클</label>
+          </div>
+        </details>
       </section>
 
       <section class="order-option-card">
-        <div class="order-option-head"><h2>5. 음료 선택</h2><span>선택 사항</span></div>
-        <div class="order-choice-grid three">
-          <label class="order-choice"><input type="checkbox" name="drink" value="콜라">콜라</label>
-          <label class="order-choice"><input type="checkbox" name="drink" value="제로 콜라">제로 콜라</label>
-          <label class="order-choice"><input type="checkbox" name="drink" value="스프라이트">스프라이트</label>
-        </div>
+        <div class="order-option-head"><h2>5. 사이드 메뉴</h2><span>선택 사항</span></div>
+        <details class="order-accordion">
+          <summary><b>사이드 메뉴 선택</b><span>6종</span></summary>
+          <div class="order-choice-grid two">
+            <label class="order-choice"><input type="checkbox" name="side" value="치즈스틱">치즈스틱</label>
+            <label class="order-choice"><input type="checkbox" name="side" value="파파스 윙">파파스 윙</label>
+            <label class="order-choice"><input type="checkbox" name="side" value="치킨 스트립">치킨 스트립</label>
+            <label class="order-choice"><input type="checkbox" name="side" value="파파콘">파파콘</label>
+            <label class="order-choice"><input type="checkbox" name="side" value="브라우니">브라우니</label>
+            <label class="order-choice"><input type="checkbox" name="side" value="치즈볼">치즈볼</label>
+          </div>
+        </details>
+      </section>
+
+      <section class="order-option-card">
+        <div class="order-option-head"><h2>6. 음료 선택</h2><span>선택 사항</span></div>
+        <details class="order-accordion">
+          <summary><b>음료 종류</b><span>3종</span></summary>
+          <div class="order-choice-grid two">
+            <label class="order-choice"><input type="checkbox" name="drink" value="코카콜라">코카콜라</label>
+            <label class="order-choice"><input type="checkbox" name="drink" value="코카콜라 제로">코카콜라 제로</label>
+            <label class="order-choice"><input type="checkbox" name="drink" value="스프라이트">스프라이트</label>
+          </div>
+        </details>
       </section>
 
       <section class="order-option-card">
