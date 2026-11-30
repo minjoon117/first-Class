@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상세 주문 - 파파존스</title>
+  <link rel="stylesheet" href="./CSS/main.css?v=20261130-order">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+</head>
+<body class="order-page">
+  <header class="site-header">
+    <a class="brand-logo" href="./index.html">PAPA JOHNS</a>
+    <nav class="main-nav"><div class="nav-item"><a href="./menu.html">메뉴</a></div></nav>
+    <div class="header-tools"><a href="./menu.html"><span class="material-symbols-outlined">arrow_back</span> 메뉴</a></div>
+  </header>
+
+  <main class="order-detail-wrap">
+    <div class="order-page-heading">
+      <p>ORDER</p>
+      <h1 id="order-product-name">상세 주문</h1>
+      <a href="./menu.html">메뉴 목록으로 돌아가기</a>
+    </div>
+
+    <div class="order-detail-layout">
+      <section class="order-detail-preview" aria-label="상세 주문 화면">
+        <img src="./img/상세 주문 완성.png" alt="파파존스 상세 주문 화면">
+      </section>
+
+      <aside class="order-list-sticky" aria-label="주문 리스트">
+        <img src="./img/주문 리스트.png" alt="선택한 메뉴 주문 리스트">
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const product = params.get("product");
+      if (product) {
+        document.getElementById("order-product-name").textContent = product;
+        document.title = product + " 상세 주문 - 파파존스";
+      }
+    })();
+  </script>
+</body>
+</html>
