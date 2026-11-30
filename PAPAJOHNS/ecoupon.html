@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-쿠폰 주문 | 파파존스</title>
+    <link rel="stylesheet" href="./CSS/main.css?v=20261110-app-refresh">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+    <script src="./main.js" defer></script>
+    <style>
+        .ecoupon-page { max-width: 1240px; margin: 0 auto; padding: 56px 24px 100px; }
+        .ecoupon-heading { margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px solid #e5e5e5; }
+        .ecoupon-heading .eyebrow { color: #b51f2b; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+        .ecoupon-heading h1 { margin: 9px 0 8px; color: #222; font-size: 34px; }
+        .ecoupon-heading p { margin: 0; color: #777; font-size: 15px; }
+        .ecoupon-main-tabs, .ecoupon-guide-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+        .ecoupon-main-tabs { margin-bottom: 42px; }
+        .ecoupon-main-tabs button, .ecoupon-guide-tabs button { padding: 13px 25px; border: 1px solid #ddd; border-radius: 28px; color: #555; background: #fff; cursor: pointer; font: inherit; font-weight: 600; }
+        .ecoupon-main-tabs button.active, .ecoupon-guide-tabs button.active { border-color: #b51f2b; background: #b51f2b; color: #fff; }
+        .ecoupon-panel[hidden], .ecoupon-guide-content[hidden] { display: none; }
+        .ecoupon-order-title { margin: 0 0 22px; font-size: 24px; color: #222; text-align: center; }
+        .ecoupon-order-cards { display: grid; grid-template-columns: repeat(2, minmax(220px, 280px)); justify-content: center; gap: 20px; margin: 0 auto 44px; }
+        .ecoupon-order-card { display: flex; min-height: 220px; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px; border: 1px solid #e4e4e4; border-radius: 14px; color: #222; text-decoration: none; text-align: center; transition: .2s; }
+        .ecoupon-order-card:hover { border-color: #b51f2b; box-shadow: 0 8px 24px rgba(0,0,0,.07); transform: translateY(-3px); }
+        .ecoupon-order-card .symbol { margin-bottom: 16px; color: #b51f2b; font-size: 44px; }
+        .ecoupon-order-card strong { margin-bottom: 9px; font-size: 19px; }
+        .ecoupon-order-card span:last-child { color: #777; font-size: 14px; line-height: 1.7; }
+        .ecoupon-notice { padding: 28px 32px; border-radius: 14px; background: #f8f8f8; }
+        .ecoupon-notice h3 { margin: 0 0 14px; color: #159447; font-size: 17px; }
+        .ecoupon-notice ul { margin: 0; padding-left: 20px; color: #666; font-size: 14px; line-height: 1.9; }
+        .ecoupon-guide-tabs { justify-content: center; margin: 0 0 36px; }
+        .ecoupon-guide-content h2 { margin: 0 0 10px; text-align: center; font-size: 25px; }
+        .ecoupon-guide-content .guide-desc { margin: 0 0 32px; color: #777; text-align: center; line-height: 1.7; }
+        .ecoupon-steps { display: grid; gap: 34px; }
+        .ecoupon-step { padding: 28px 24px 34px; border: 1px solid #e5e5e5; border-radius: 14px; text-align: center; }
+        .ecoupon-step-label { display: inline-block; margin-bottom: 14px; padding: 9px 18px; border-radius: 5px; background: #292929; color: #fff; font-weight: 700; }
+        .ecoupon-step h3 { margin: 0 0 20px; font-size: 21px; font-weight: 600; }
+        .ecoupon-step img { display: block; width: 100%; max-width: 960px; height: auto; margin: 0 auto; border-radius: 8px; }
+        .ecoupon-step-text { max-width: 900px; margin: 0 auto; padding: 26px; border-radius: 10px; background: #f8f8f8; color: #555; line-height: 1.8; }
+        .ecoupon-step-text p { margin: 0; }
+        .ecoupon-footnote { margin: 28px 0 0; color: #888; font-size: 13px; text-align: center; }
+        @media (max-width: 700px) {
+            .ecoupon-page { padding: 40px 16px 70px; }
+            .ecoupon-heading h1 { font-size: 28px; }
+            .ecoupon-main-tabs button, .ecoupon-guide-tabs button { flex: 1 1 auto; padding: 12px 15px; font-size: 14px; }
+            .ecoupon-order-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .ecoupon-order-card { min-height: 190px; padding: 20px 12px; }
+            .ecoupon-notice { padding: 22px 18px; }
+            .ecoupon-step { padding: 22px 12px; }
+            .ecoupon-step h3 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-util"><div class="top-util-inner"><div class="top-util-right"><a href="#login">로그인</a><span class="divider">|</span><a href="#signup">회원가입</a></div></div></div>
+    <header class="site-header">
+        <a class="brand-logo" href="./index.html">PAPA JOHNS</a>
+        <nav class="main-nav">
+            <div class="nav-item"><a href="./menu.html">메뉴</a><ul class="dropdown"><li><a href="./menu.html">피자</a></li><li><a href="./menu.html">하프앤하프</a></li><li><a href="./menu.html">사이드</a></li><li><a href="./menu.html">음료/소스</a></li><li><a href="./menu.html">굿즈/한정 상품</a></li></ul></div>
+            <div class="nav-item"><a href="./promotion.html">이벤트·할인</a><ul class="dropdown"><li><a href="./promotion.html">프로모션</a></li><li><a href="./promotion.html">진행중 이벤트</a></li><li><a href="./promotion.html">제휴 할인</a></li><li><a href="./promotion.html">지난 이벤트</a></li></ul></div>
+            <div class="nav-item"><a href="./ecoupon.html">E-쿠폰주문</a></div>
+            <div class="nav-item"><a href="./store.html">매장찾기</a></div>
+            <div class="nav-item"><a href="./customer.html">고객센터</a><ul class="dropdown"><li><a href="./customer.html#notice">공지사항</a></li><li><a href="./customer.html#closure">휴업 안내</a></li><li><a href="./customer.html#qna">Q&amp;A</a></li><li><a href="./reviews.html">고객후기</a></li></ul></div>
+            <div class="nav-item"><a href="./company.html">회사소개</a><ul class="dropdown"><li><a href="./company.html#company-story">파파존스 이야기</a></li><li><a href="./company.html#company-pr">홍보관</a></li><li><a href="./company.html#company-recruit">채용 안내</a></li><li><a href="./company.html#company-franchise">가맹점 모집</a></li></ul></div>
+        </nav>
+        <div class="header-tools"><a href="#mypage" title="마이페이지"><span class="material-symbols-outlined">person</span></a><a href="#language" title="언어 선택"><span class="material-symbols-outlined">language</span></a><a href="#cart" title="장바구니"><span class="material-symbols-outlined">shopping_cart</span></a></div>
+        <button class="mobile-menu" type="button"><span></span><span></span><span></span></button>
+    </header>
+
+    <main class="ecoupon-page">
+        <div class="ecoupon-heading"><span class="eyebrow">PAPA JOHNS E-COUPON</span><h1>E-쿠폰 주문</h1><p>E-쿠폰 주문 방법을 선택하거나 사용 안내를 확인해 보세요.</p></div>
+        <nav class="ecoupon-main-tabs" aria-label="E-쿠폰 메뉴">
+            <button type="button" class="active" data-panel="order">E-쿠폰 주문</button>
+            <button type="button" data-panel="guide">E-쿠폰 사용 안내</button>
+        </nav>
+
+        <section class="ecoupon-panel" id="panel-order">
+            <h2 class="ecoupon-order-title">원하는 주문 방법을 선택해 주세요.</h2>
+            <div class="ecoupon-order-cards">
+                <a class="ecoupon-order-card" href="./menu.html"><span class="material-symbols-outlined symbol">search</span><strong>메뉴 선택</strong><span>원하는 피자를 선택한 후<br>주문하기</span></a>
+                <a class="ecoupon-order-card" href="#coupon-guide" data-open-guide><span class="material-symbols-outlined symbol">notifications_active</span><strong>바로 주문</strong><span>쿠폰번호를 입력하고<br>해당 메뉴 주문하기</span></a>
+            </div>
+            <div class="ecoupon-notice">
+                <h3>ⓘ 이용 안내</h3>
+                <ul>
+                    <li>주문 1건당 E-쿠폰 1장만 사용 가능하며, 유효기간 내에만 사용하실 수 있습니다.</li>
+                    <li>온라인 E-쿠폰 사용 시 다른 제품 추가 및 할인 혜택과 중복 적용이 불가합니다.</li>
+                    <li>제품 및 옵션 추가가 필요한 경우, 상품을 장바구니에 담은 후 결제 페이지의 E-쿠폰 조회에서 쿠폰 코드를 입력해 주세요.</li>
+                    <li>배달비는 할인 이벤트와 무관하게 별도 적용됩니다.</li>
+                    <li>E-쿠폰 메뉴 변경에 따른 차액은 반환되지 않으며, 추가 금액 발생 시 별도 결제가 필요합니다.</li>
+                    <li>일부 특수 매장은 사용이 제한될 수 있습니다.</li>
+                    <li>환불, 차액, 유효기간 연장 등 E-쿠폰 관련 문의는 각 E-쿠폰 발행사 고객센터로 문의해 주세요.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="ecoupon-panel" id="panel-guide" hidden>
+            <nav class="ecoupon-guide-tabs" aria-label="E-쿠폰 사용 방법">
+                <button type="button" class="active" data-guide="change">다른 메뉴로 변경 주문</button>
+                <button type="button" data-guide="same">메뉴 변경 없이 주문</button>
+                <button type="button" data-guide="amount">금액권 주문</button>
+            </nav>
+
+            <div class="ecoupon-guide-content" id="guide-change">
+                <h2>다른 메뉴로 변경 주문</h2>
+                <p class="guide-desc">E-쿠폰 메뉴 대신 원하는 메뉴를 선택해 주문하는 방법입니다.</p>
+                <div class="ecoupon-steps">
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 01</span><h3>회원가입 및 로그인</h3><img src="./img/로그인.png" alt="회원가입 및 로그인 화면"></article>
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 02</span><h3>메뉴 선택 후 장바구니 담기</h3><img src="./img/메뉴 선택.png" alt="메뉴 선택 화면"></article>
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 03</span><h3>배달 또는 포장 선택</h3><img src="./img/배달 또는 포장 선택.png" alt="배달 또는 포장 선택 화면"></article>
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 04</span><h3>결제 시 E-쿠폰(할인형 금액권) 선택</h3><img src="./img/E-쿠폰 클릭.png" alt="결제 단계에서 E-쿠폰 선택 화면"></article>
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 05</span><h3>쿠폰 적용 후 결제하기 (배달비 별도)</h3><img src="./img/쿠폰 적용 후 결제하기(배달비 별도).png" alt="쿠폰 적용 후 결제 화면"></article>
+                </div>
+            </div>
+
+            <div class="ecoupon-guide-content" id="guide-same" hidden>
+                <h2>메뉴 변경 없이 주문</h2>
+                <p class="guide-desc">쿠폰에 지정된 메뉴를 그대로 주문하는 방법입니다.</p>
+                <div class="ecoupon-steps">
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 01</span><h3>E-쿠폰 주문 화면에서 바로 주문 선택</h3><img src="./img/E-쿠폰 주문.png" alt="E-쿠폰 주문 화면"></article>
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 02</span><h3>쿠폰번호 입력 및 주문하기</h3><img src="./img/E-쿠폰 클릭.png" alt="쿠폰번호 입력 및 주문 화면"></article>
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 03</span><h3>배달 또는 포장 선택</h3><img src="./img/배달 또는 포장 선택.png" alt="배달 또는 포장 선택 화면"></article>
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 04</span><h3>결제하기 (배달비 별도)</h3><img src="./img/쿠폰 적용 후 결제하기(배달비 별도).png" alt="결제 화면"></article>
+                </div>
+            </div>
+
+            <div class="ecoupon-guide-content" id="guide-amount" hidden>
+                <h2>금액권 주문</h2>
+                <p class="guide-desc">금액권을 사용해 결제하는 방법입니다. 공통 주문 과정은 다른 메뉴로 변경 주문과 동일합니다.</p>
+                <div class="ecoupon-steps">
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 01–03</span><h3>로그인 후 메뉴 선택 및 배달·포장 방식 선택</h3><div class="ecoupon-step-text"><p>앞의 주문 과정과 동일하게 로그인하고 메뉴를 장바구니에 담은 다음 배달 또는 포장을 선택해 주세요.</p></div></article>
+                    <article class="ecoupon-step"><span class="ecoupon-step-label">STEP 04</span><h3>다른 결제 수단에서 잔액형 금액권 선택 후 결제하기</h3><div class="ecoupon-step-text"><p>결제 수단에서 ‘다른 결제 수단’을 선택한 뒤 잔액형 금액권을 선택해 결제를 진행해 주세요.</p></div></article>
+                    <p class="ecoupon-footnote">금액권 주문의 마지막 단계 이미지는 추후 추가할 수 있습니다.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-inner"><div class="footer-logo">PAPA JOHNS</div><div class="footer-info"><p>주소 : 서울시 강남구 압구정로 210 융기빌딩 4층</p><p>콜센터 주문 : 1577-8080 | 온라인 이용 문의 : 1566-0889 | 고객센터 : 1577-8142</p><p>대표이사 : 서창우 | 개인정보관리책임자 : 전용관 | 통신판매신고 : 강남11495호 | 사업자등록번호 : 211-87-25621</p></div><div class="footer-links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">위치기반서비스 이용약관</a><a href="./customer.html">고객센터</a></div><p class="copyright">Copyright © 2020 PAPAJOHNS. All rights reserved.</p></div></footer>
+
+    <script>
+        (() => {
+            const mainTabs = document.querySelectorAll('.ecoupon-main-tabs button');
+            const panels = { order: document.getElementById('panel-order'), guide: document.getElementById('panel-guide') };
+            const guideTabs = document.querySelectorAll('.ecoupon-guide-tabs button');
+            const guidePanels = { change: document.getElementById('guide-change'), same: document.getElementById('guide-same'), amount: document.getElementById('guide-amount') };
+            const openPanel = (name) => {
+                mainTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.panel === name));
+                Object.entries(panels).forEach(([key, panel]) => panel.hidden = key !== name);
+            };
+            const openGuide = (name) => {
+                guideTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.guide === name));
+                Object.entries(guidePanels).forEach(([key, panel]) => panel.hidden = key !== name);
+            };
+            mainTabs.forEach(tab => tab.addEventListener('click', () => openPanel(tab.dataset.panel)));
+            guideTabs.forEach(tab => tab.addEventListener('click', () => openGuide(tab.dataset.guide)));
+            document.querySelector('[data-open-guide]').addEventListener('click', (event) => { event.preventDefault(); openPanel('guide'); openGuide('same'); document.getElementById('panel-guide').scrollIntoView({behavior:'smooth'}); });
+        })();
+    </script>
+</body>
+</html>
