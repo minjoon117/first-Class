@@ -2615,3 +2615,97 @@ button {
         flex-wrap: wrap;
     }
 }
+
+
+/* 상세 주문 페이지 */
+.order-page {
+  background: #f7f7f7;
+}
+.order-page .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.order-detail-wrap {
+  width: min(1440px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 54px 0 100px;
+}
+.order-page-heading {
+  margin-bottom: 28px;
+}
+.order-page-heading > p {
+  margin: 0 0 8px;
+  color: #b51f2b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.order-page-heading h1 {
+  margin: 0 0 12px;
+  color: #222;
+  font-size: 30px;
+  font-weight: 700;
+}
+.order-page-heading > a {
+  color: #666;
+  font-size: 14px;
+  text-decoration: none;
+}
+.order-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 28px;
+}
+.order-detail-preview img,
+.order-list-sticky img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.order-detail-preview {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.order-list-sticky {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  overflow: hidden;
+  background: #fff;
+}
+.menu-page .menu-image-link {
+  display: block;
+  text-decoration: none;
+}
+@media (max-width: 900px) {
+  .order-detail-wrap {
+    width: min(100% - 32px, 680px);
+    padding-top: 32px;
+  }
+  .order-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .order-list-sticky {
+    position: sticky;
+    top: 82px;
+    z-index: 20;
+    width: min(100%, 420px);
+    margin: 0 auto;
+  }
+}
+@media (max-width: 560px) {
+  .order-detail-wrap {
+    width: calc(100% - 20px);
+    padding-top: 24px;
+  }
+  .order-page-heading h1 {
+    font-size: 24px;
+  }
+  .order-list-sticky {
+    width: min(100%, 360px);
+  }
+}
