@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사이드 메뉴 - 파파존스</title>
+<link rel="stylesheet" href="./CSS/main.css?v=20261130-side">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+<style>
+.side-page .menu-hero{min-height:270px}
+.side-page .menu-hero-img img{object-fit:contain}
+.side-page .menu-list{padding-top:24px}
+.side-page .menu-list-card .menu-list-img img{object-fit:contain}
+.side-page .menu-list-info{min-height:190px}
+.side-page .menu-list-info p{min-height:44px}
+.side-page .side-add{width:100%;border:0;cursor:pointer}
+.side-page .side-cart-bar{position:fixed;z-index:120;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;box-shadow:0 -5px 20px #00000012;padding:13px 24px}
+.side-page .side-cart-inner{width:min(1100px,100%);margin:auto;display:flex;align-items:center;gap:20px}
+.side-page .side-cart-info{flex:1}
+.side-page .side-cart-info strong{display:block;font-size:15px;margin-bottom:4px}
+.side-page .side-cart-info small{color:#777}
+.side-page .side-cart-total{text-align:right;white-space:nowrap}
+.side-page .side-cart-total small{display:block;color:#777;font-size:12px}
+.side-page .side-cart-total strong{font-size:20px;color:#e60012}
+.side-page .side-cart-button{border:0;border-radius:8px;background:#e60012;color:#fff;padding:14px 24px;font-weight:700;cursor:pointer}
+.side-page .side-toast{display:none;position:fixed;z-index:150;left:50%;bottom:92px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:24px;font-size:13px}
+@media(max-width:700px){.side-page .side-cart-bar{padding:10px 12px}.side-page .side-cart-inner{gap:10px;flex-wrap:wrap}.side-page .side-cart-info{min-width:calc(100% - 10px)}.side-page .side-cart-total{margin-left:auto}.side-page .side-cart-total strong{font-size:17px}.side-page .side-cart-button{padding:12px 16px}}
+</style>
+</head>
+<body class="menu-page side-page">
+<div class="top-util"><div class="top-util-inner"><div class="top-util-right"><a href="#login">로그인</a><span class="divider">|</span><a href="#signup">회원가입</a></div></div></div>
+<header class="site-header">
+<a class="brand-logo" href="./index.html">PAPA JOHNS</a>
+<nav class="main-nav">
+<div class="nav-item"><a href="./menu.html" class="active">메뉴</a><ul class="dropdown"><li><a href="./menu.html">피자</a></li><li><a href="./half.html">하프앤하프</a></li><li><a href="./side.html">사이드</a></li><li><a href="./menu.html#drink-menu">음료/소스</a></li><li><a href="./menu.html#goods-menu">굿즈/한정 상품</a></li></ul></div>
+<div class="nav-item"><a href="./index.html#events">이벤트·할인</a></div><div class="nav-item"><a href="./ecoupon.html">E-쿠폰주문</a></div><div class="nav-item"><a href="./store.html">매장찾기</a></div><div class="nav-item"><a href="./customer.html">고객센터</a></div><div class="nav-item"><a href="./company.html">회사소개</a></div>
+</nav>
+<div class="header-tools"><a href="./menu.html"><span class="material-symbols-outlined">arrow_back</span> 메뉴</a></div>
+</header>
+<main>
+<section class="menu-hero"><div class="menu-hero-text"><p class="menu-hero-sub">더 맛있는 피자, 파파존스</p><h1>SIDE <span>MENU</span></h1><p class="menu-hero-desc">피자와 함께 즐기기 좋은 다양한 사이드 메뉴를 만나보세요.</p></div><div class="menu-hero-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/3208.png" alt="바베큐립 콤보"></div></section>
+<section class="menu-category" aria-label="메뉴 카테고리"><div class="category-tabs"><a class="cat-tab" href="./menu.html">피자</a><a class="cat-tab" href="./half.html">하프앤하프</a><a class="cat-tab active" href="./side.html">사이드</a><a class="cat-tab" href="./menu.html#drink-menu">음료/소스</a><a class="cat-tab" href="./menu.html#goods-menu">굿즈/한정 상품</a></div></section>
+<section class="menu-filter" aria-label="사이드 메뉴 필터"><div class="filter-left"><span class="filter-label">전체 메뉴</span><span>총 14개</span></div><div class="filter-right"><label for="side-sort">정렬 기준</label><select id="side-sort"><option value="default">기본순</option><option value="low">가격 낮은순</option><option value="high">가격 높은순</option></select></div></section>
+<section class="menu-list"><div class="menu-list-grid" id="side-grid"><article class="menu-list-card side-product" data-name="아메리칸 치즈 그라탕" data-price="12900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/3247.png" alt="아메리칸 치즈 그라탕" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>아메리칸 치즈 그라탕 <span class="tag new">NEW</span></h3>
+    <p>진한 치즈와 고소한 풍미를 즐길 수 있는 오븐 그라탕 사이드 메뉴</p>
+    <div class="menu-list-price"><span>12,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="바베큐립 콤보" data-price="13900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/3208.png" alt="바베큐립 콤보" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>바베큐립 콤보 <span class="tag new">NEW</span></h3>
+    <p>바베큐 로인립의 진한 풍미에 감자청크의 든든함을 더한 아메리칸 스타일 콤보</p>
+    <div class="menu-list-price"><span>13,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="메가 초코칩 쿠키" data-price="11500">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/3197.png" alt="메가 초코칩 쿠키" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>메가 초코칩 쿠키 <span class="tag new">NEW</span></h3>
+    <p>진한 초코칩을 콕콕 박아 겉바속촉 꾸덕하고 달콤한 메가 사이즈 초코칩 쿠키</p>
+    <div class="menu-list-price"><span>11,500원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="더블 초코칩 브라우니" data-price="12900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/1972.png" alt="더블 초코칩 브라우니" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>더블 초코칩 브라우니 </h3>
+    <p>미국 현지 맛 그대로의 진하고 달콤한 초콜릿 맛의 파파존스 베스트 셀러 디저트</p>
+    <div class="menu-list-price"><span>12,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="파파스 파스타(미트)" data-price="8900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/1089.png" alt="파파스 파스타(미트)" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>파파스 파스타(미트) </h3>
+    <p>진한 토마토 베이스의 미트 소스에 버섯과 채소가 어우러진 파스타</p>
+    <div class="menu-list-price"><span>8,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="파파스 파스타(화이트)" data-price="8900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/1090.png" alt="파파스 파스타(화이트)" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>파파스 파스타(화이트) </h3>
+    <p>고소한 크림 소스와 짭짤한 베이컨의 조화가 어우러진 파스타</p>
+    <div class="menu-list-price"><span>8,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="파파스 파스타(로제)" data-price="8900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/2639.png" alt="파파스 파스타(로제)" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>파파스 파스타(로제) </h3>
+    <p>부드럽고 상큼한 로제소스에 담백한 그릴드 치킨을 얹은 파스타</p>
+    <div class="menu-list-price"><span>8,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="치킨 스트립" data-price="9900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/1037.png" alt="치킨 스트립" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>치킨 스트립 <span class="tag best">BEST</span></h3>
+    <p>부드럽고 두툼한 치킨 스트립과 허니 머스타드 소스의 조화가 일품인 사이드 메뉴</p>
+    <div class="menu-list-price"><span>9,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="파파스 윙" data-price="9900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/1039.png" alt="파파스 윙" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>파파스 윙 </h3>
+    <p>오븐에 구워 특유의 풍미를 살린 치킨 윙과 봉</p>
+    <div class="menu-list-price"><span>9,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="파파 코울슬로" data-price="2400">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/2603.png" alt="파파 코울슬로" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>파파 코울슬로 </h3>
+    <p>양배추에 양파, 당근과 마요네즈 소스가 상큼하게 조화된 채소 샐러드</p>
+    <div class="menu-list-price"><span>2,400원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="파파 콘샐러드" data-price="2400">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/2604.png" alt="파파 콘샐러드" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>파파 콘샐러드 </h3>
+    <p>톡톡 씹히는 고소한 옥수수에 신선한 채소가 섞인 샐러드</p>
+    <div class="menu-list-price"><span>2,400원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="치즈 스틱" data-price="9900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/1036.png" alt="치즈 스틱" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>치즈 스틱 </h3>
+    <p>쫄깃한 도우와 깊은 맛의 갈릭소스 모짜렐라 치즈가 어우러진 메뉴</p>
+    <div class="menu-list-price"><span>9,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="베이컨 치즈 스틱" data-price="10900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/1364.png" alt="베이컨 치즈 스틱" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>베이컨 치즈 스틱 </h3>
+    <p>치즈스틱에 바삭한 베이컨과 톡톡 터지는 옥수수를 더한 메뉴</p>
+    <div class="menu-list-price"><span>10,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article>
+<article class="menu-list-card side-product" data-name="브래드 스틱" data-price="6900">
+  <div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/1035.png" alt="브래드 스틱" loading="lazy"></div>
+  <div class="menu-list-info">
+    <h3>브래드 스틱 </h3>
+    <p>파파존스 도우의 폭신하고 쫄깃한 맛이 살아있는 브래드 스틱</p>
+    <div class="menu-list-price"><span>6,900원</span></div>
+    <div class="menu-list-btns"><button type="button" class="btn-detail side-add">담기</button></div>
+  </div>
+</article></div></section>
+</main>
+<aside class="side-cart-bar"><div class="side-cart-inner"><div class="side-cart-info"><strong id="side-cart-count">선택한 메뉴 0개</strong><small id="side-cart-names">원하는 사이드 메뉴를 담아보세요.</small></div><div class="side-cart-total"><small>선택 금액</small><strong id="side-cart-total">0원</strong></div><button class="side-cart-button" id="side-cart-submit" type="button">선택 완료</button></div></aside>
+<div class="side-toast" id="side-toast">메뉴를 담았습니다.</div>
+<script>
+(()=>{const grid=document.getElementById('side-grid');const selected=new Map();const won=n=>n.toLocaleString('ko-KR')+'원';
+grid.addEventListener('click',e=>{const btn=e.target.closest('.side-add');if(!btn)return;const card=btn.closest('.side-product');const name=card.dataset.name;const price=Number(card.dataset.price);selected.set(name,{price,qty:(selected.get(name)?.qty||0)+1});btn.textContent='담김 ✓';btn.classList.add('selected');update();const toast=document.getElementById('side-toast');toast.textContent=name+' 메뉴를 담았습니다.';toast.style.display='block';setTimeout(()=>toast.style.display='none',1400);});
+function update(){let count=0,total=0;for(const [name,item] of selected){count+=item.qty;total+=item.price*item.qty;}document.getElementById('side-cart-count').textContent='선택한 메뉴 '+count+'개';document.getElementById('side-cart-names').textContent=[...selected].map(([name,v])=>name+' '+v.qty+'개').join(' · ')||'원하는 사이드 메뉴를 담아보세요.';document.getElementById('side-cart-total').textContent=won(total);}
+document.getElementById('side-sort').addEventListener('change',e=>{const cards=[...grid.children];cards.sort((a,b)=>e.target.value==='low'?Number(a.dataset.price)-Number(b.dataset.price):e.target.value==='high'?Number(b.dataset.price)-Number(a.dataset.price):Number(a.dataset.price)-Number(b.dataset.price));if(e.target.value==='default')cards.sort((a,b)=>[...grid.children].indexOf(a)-[...grid.children].indexOf(b));cards.forEach(card=>grid.appendChild(card));});
+document.getElementById('side-cart-submit').addEventListener('click',()=>{const toast=document.getElementById('side-toast');toast.textContent=selected.size?'선택한 메뉴가 주문 리스트에 반영되었습니다. (시연용)':'먼저 메뉴를 담아주세요.';toast.style.display='block';setTimeout(()=>toast.style.display='none',1800);});
+})();
+</script>
+</body></html>
