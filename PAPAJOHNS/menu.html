@@ -188,7 +188,7 @@
                 <article class="menu-list-card">
                     <div class="menu-list-img"><img src="https://raw.githubusercontent.com/minjoon117/first-Class/main/PAPAJOHNS/img/%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%8B%9C%20%EC%B9%98%ED%82%A8%EB%9E%9C%EC%B9%98.png?v=20261127-3" alt="스파이시 치킨랜치"></div>
                     <div class="menu-list-info">
-                        <h3>스파이시 치킨 랜치</h3>
+                        <h3>스파이시 치킨 랜치 <span class="tag best">BEST</span></h3>
                         <p>부드러운 치킨과 랜치 소스, 신선한 야채가 어우러진 피자</p>
                         <div class="menu-list-price"><span>L 29,500원</span><span>F 34,900원</span></div>
                         <div class="menu-list-btns"><a href="#order-ranch" class="btn-detail">상세 주문</a><a href="#quick-ranch" class="btn-quick">간편 주문</a></div>
@@ -226,5 +226,36 @@
             <p class="copyright">Copyright © 2020 PAPAJOHNS. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        // 피자 메뉴 필터: 전체 / NEW / BEST
+        (() => {
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            const menuCards = document.querySelectorAll(".menu-list-card");
+
+            filterButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const filter = button.textContent.trim().toUpperCase();
+
+                    if (!["전체", "NEW", "BEST"].includes(filter)) return;
+
+                    filterButtons.forEach((item) => item.classList.remove("active"));
+                    button.classList.add("active");
+
+                    menuCards.forEach((card) => {
+                        const isNew = card.querySelector(".tag.new") !== null;
+                        const isBest = card.querySelector(".tag.best") !== null;
+                        const visible =
+                            filter === "전체" ||
+                            (filter === "NEW" && isNew) ||
+                            (filter === "BEST" && isBest);
+
+                        card.style.display = visible ? "" : "none";
+                    });
+                });
+            });
+        })();
+    </script>
+
 </body>
 </html>
