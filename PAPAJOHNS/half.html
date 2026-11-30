@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>하프앤하프 주문 - 파파존스</title>
+  <link rel="stylesheet" href="./CSS/main.css?v=20261130-half">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+  <style>
+    .half-wrap{width:min(1100px,calc(100% - 40px));margin:42px auto 190px}
+    .half-heading{text-align:center;margin:0 0 30px}
+    .half-heading .eyebrow{color:#e60012;font-weight:700;letter-spacing:2px;margin:0 0 8px}
+    .half-heading h1{font-size:32px;margin:0 0 10px}
+    .half-heading p{color:#777;margin:0}
+    .half-preview{display:flex;align-items:center;justify-content:center;gap:18px;background:#fafafa;border:1px solid #eee;border-radius:16px;padding:22px;margin-bottom:22px}
+    .half-pizza-preview{display:flex;gap:0;width:220px;height:160px;overflow:hidden;border-radius:50%;background:#fff;border:5px solid #fff;box-shadow:0 2px 12px #0001}
+    .half-pizza-preview img{width:50%;height:100%;object-fit:cover}
+    .half-pizza-preview img:first-child{border-right:1px solid #fff}
+    .half-preview-copy{text-align:left}
+    .half-preview-copy strong{display:block;font-size:17px;margin-bottom:7px}
+    .half-preview-copy p{font-size:13px;color:#777;margin:0;line-height:1.6}
+    .half-card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:24px;margin-bottom:16px}
+    .half-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .half-card-head h2{font-size:19px;margin:0}
+    .half-card-head span{font-size:12px;color:#888}
+    .half-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .half-choice{display:flex;align-items:center;gap:9px;border:1px solid #ddd;border-radius:10px;padding:13px;cursor:pointer;min-height:48px}
+    .half-choice:has(input:checked){border:2px solid #e60012;background:#fff8f8;padding:12px}
+    .half-choice input{accent-color:#e60012}
+    .half-choice small{margin-left:auto;color:#777}
+    .half-pizza-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .half-pizza-card{position:relative;border:1px solid #e3e3e3;border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#fff}
+    .half-pizza-card:has(input:checked){border:2px solid #e60012;background:#fff8f8;padding:9px}
+    .half-pizza-card input{position:absolute;top:12px;left:12px;accent-color:#e60012}
+    .half-pizza-card img{width:100%;height:112px;object-fit:contain}
+    .half-pizza-card b{display:block;font-size:14px;margin-top:5px}
+    .half-pizza-card small{display:block;color:#777;margin-top:4px;font-size:12px}
+    .half-tabs{display:flex;gap:8px;margin:0 0 14px}
+    .half-tab{border:1px solid #ddd;background:#fff;border-radius:22px;padding:8px 17px;cursor:pointer}
+    .half-tab.active{background:#e60012;color:#fff;border-color:#e60012}
+    .half-topping-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .half-note{font-size:12px;color:#777;margin:12px 0 0;line-height:1.6}
+    .half-select-row{display:flex;flex-wrap:wrap;gap:10px}
+    .half-select-row label{display:flex;align-items:center;gap:7px;border:1px solid #ddd;border-radius:9px;padding:11px 14px;cursor:pointer}
+    .half-select-row input{accent-color:#e60012}
+    .half-summary{position:fixed;z-index:150;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;box-shadow:0 -5px 20px #00000012;padding:13px 24px}
+    .half-summary-inner{width:min(1100px,100%);margin:auto;display:flex;align-items:center;gap:18px}
+    .half-summary-pic{width:76px;height:58px;display:flex;overflow:hidden;border-radius:8px;background:#f7f7f7;flex:none}
+    .half-summary-pic img{width:50%;height:100%;object-fit:cover}
+    .half-summary-info{flex:1;min-width:0}
+    .half-summary-info b{display:block;font-size:15px;margin-bottom:4px}
+    .half-summary-info small{color:#777}
+    .half-summary-price{text-align:right;white-space:nowrap}
+    .half-summary-price small{display:block;color:#777;font-size:12px;margin-bottom:3px}
+    .half-summary-price strong{font-size:20px;color:#e60012}
+    .half-cart-btn{border:0;border-radius:8px;background:#e60012;color:#fff;font-weight:700;padding:15px 25px;cursor:pointer}
+    .half-notice{display:none;position:fixed;z-index:200;left:50%;bottom:100px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:24px;font-size:13px}
+    @media(max-width:760px){
+      .half-wrap{width:calc(100% - 24px);margin-top:26px}
+      .half-card{padding:17px}
+      .half-pizza-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .half-grid,.half-topping-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .half-preview{padding:14px;gap:12px}
+      .half-pizza-preview{width:130px;height:105px;flex:none}
+      .half-preview-copy strong{font-size:14px}
+      .half-summary{padding:10px 12px}
+      .half-summary-inner{gap:9px;flex-wrap:wrap}
+      .half-summary-pic{width:54px;height:44px}
+      .half-summary-info{min-width:calc(100% - 70px)}
+      .half-summary-price{margin-left:auto}
+      .half-summary-price strong{font-size:17px}
+      .half-cart-btn{padding:12px 16px}
+    }
+  </style>
+</head>
+<body class="order-page">
+  <div class="top-util"><div class="top-util-inner"><div class="top-util-right"><a href="#login">로그인</a><span class="divider">|</span><a href="#signup">회원가입</a></div></div></div>
+  <header class="site-header">
+    <a class="brand-logo" href="./index.html">PAPA JOHNS</a>
+    <nav class="main-nav"><div class="nav-item"><a href="./menu.html" class="active">메뉴</a></div><div class="nav-item"><a href="./menu.html">피자</a></div><div class="nav-item"><a href="./half.html" class="active">하프앤하프</a></div></nav>
+    <div class="header-tools"><a href="./menu.html"><span class="material-symbols-outlined">arrow_back</span> 메뉴</a></div>
+  </header>
+
+  <main class="half-wrap">
+    <div class="half-heading"><p class="eyebrow">HALF &amp; HALF</p><h1>하프앤하프</h1><p>두 가지 피자를 한 판에, 원하는 조합으로 즐겨보세요.</p></div>
+    <div class="half-preview">
+      <div class="half-pizza-preview"><img id="preview-left" src="./img/수퍼 파파스.png" alt="첫 번째 피자"><img id="preview-right" src="./img/수퍼 파파스.png" alt="두 번째 피자"></div>
+      <div class="half-preview-copy"><strong id="preview-title">피자 두 종류를 선택해 주세요.</strong><p>왼쪽과 오른쪽에 들어갈 피자를 각각 선택할 수 있어요.<br>하프앤하프 주문은 기본·제휴 할인만 적용되며 1,000원이 추가됩니다.</p></div>
+    </div>
+
+    <section class="half-card">
+      <div class="half-card-head"><h2>1. 크러스트 선택</h2><span>필수 선택</span></div>
+      <div class="half-grid">
+        <label class="half-choice"><input type="radio" name="crust" value="오리지널" checked>오리지널</label>
+        <label class="half-choice"><input type="radio" name="crust" value="씬">씬</label>
+        <label class="half-choice"><input type="radio" name="crust" value="치즈롤">치즈롤</label>
+        <label class="half-choice"><input type="radio" name="crust" value="골드링">골드링</label>
+        <label class="half-choice"><input type="radio" name="crust" value="스파이시 갈릭 치즈롤">스파이시 갈릭 치즈롤</label>
+        <label class="half-choice"><input type="radio" name="crust" value="크루아상">크루아상</label>
+        <label class="half-choice"><input type="radio" name="crust" value="체다치즈롤">체다치즈롤</label>
+      </div>
+    </section>
+
+    <section class="half-card">
+      <div class="half-card-head"><h2>2. 사이즈 선택</h2><span>필수 선택</span></div>
+      <div class="half-grid">
+        <label class="half-choice"><input type="radio" name="size" value="라지" checked>라지 <small>2–3인용 · 31cm</small></label>
+        <label class="half-choice"><input type="radio" name="size" value="패밀리">패밀리 <small>3–4인용 · 36cm</small></label>
+        <label class="half-choice"><input type="radio" name="size" value="파티">파티 <small>5–6인용 · 41cm</small></label>
+      </div>
+    </section>
+
+    <section class="half-card">
+      <div class="half-card-head"><h2>3. 피자 선택</h2><span>두 종류 선택</span></div>
+      <div class="half-tabs"><button class="half-tab active" type="button" data-side="left">첫 번째 피자</button><button class="half-tab" type="button" data-side="right">두 번째 피자</button></div>
+      <div class="half-pizza-grid" id="pizza-choices">
+        <label class="half-pizza-card"><input type="radio" name="pizza-left" value="수퍼 파파스" data-img="./img/수퍼 파파스.png"><img src="./img/수퍼 파파스.png" alt=""><b>수퍼 파파스</b><small>L 28,500원 · F 33,900원</small></label>
+        <label class="half-pizza-card"><input type="radio" name="pizza-left" value="불닭 까르보 치킨" data-img="./img/불닭 까르보 치킨.png"><img src="./img/불닭 까르보 치킨.png" alt=""><b>불닭 까르보 치킨</b><small>L 29,500원 · F 34,900원</small></label>
+        <label class="half-pizza-card"><input type="radio" name="pizza-left" value="골든 체다 페퍼" data-img="./img/골든 체다 페퍼.png"><img src="./img/골든 체다 페퍼.png" alt=""><b>골든 체다 페퍼</b><small>L 31,500원 · F 36,900원</small></label>
+        <label class="half-pizza-card"><input type="radio" name="pizza-left" value="더블 핫 앤 스파이시 멕시칸" data-img="./img/더블 핫 앤 스파이시 멕시칸.png"><img src="./img/더블 핫 앤 스파이시 멕시칸.png" alt=""><b>더블 핫 앤 스파이시 멕시칸</b><small>L 33,500원 · F 39,900원</small></label>
+        <label class="half-pizza-card"><input type="radio" name="pizza-left" value="존스 페이버릿" data-img="./img/존스 페이버릿.png"><img src="./img/존스 페이버릿.png" alt=""><b>존스 페이버릿</b><small>L 29,500원 · F 34,900원</small></label>
+        <label class="half-pizza-card"><input type="radio" name="pizza-left" value="아이리쉬 포테이토" data-img="./img/아이리쉬 포테이토.png"><img src="./img/아이리쉬 포테이토.png" alt=""><b>아이리쉬 포테이토</b><small>L 27,500원 · F 32,900원</small></label>
+        <label class="half-pizza-card"><input type="radio" name="pizza-left" value="올미트" data-img="./img/올미트.png"><img src="./img/올미트.png" alt=""><b>올미트</b><small>L 29,500원 · F 34,900원</small></label>
+        <label class="half-pizza-card"><input type="radio" name="pizza-left" value="스파이시 치킨랜치" data-img="./img/스파이시 치킨랜치.png"><img src="./img/스파이시 치킨랜치.png" alt=""><b>스파이시 치킨랜치</b><small>L 29,500원 · F 34,900원</small></label>
+      </div>
+      <p class="half-note">※ 하프앤하프 주문은 기본·제휴 할인만 적용되며 1,000원의 추가 비용이 발생합니다.</p>
+    </section>
+
+    <section class="half-card">
+      <div class="half-card-head"><h2>4. 토핑 추가</h2><span>한쪽당 최대 5개</span></div>
+      <div class="half-tabs"><button class="half-tab active" type="button" data-topping-side="left">첫 번째 피자</button><button class="half-tab" type="button" data-topping-side="right">두 번째 피자</button></div>
+      <div class="half-topping-grid" id="topping-choices">
+        <label class="half-choice"><input type="checkbox" value="2블랜드 치즈">2블랜드 치즈</label>
+        <label class="half-choice"><input type="checkbox" value="3블랜드 치즈">3블랜드 치즈</label>
+        <label class="half-choice"><input type="checkbox" value="엑스트라 치즈">엑스트라 치즈</label>
+        <label class="half-choice"><input type="checkbox" value="체다치즈">체다치즈</label>
+        <label class="half-choice"><input type="checkbox" value="베이컨">베이컨</label>
+        <label class="half-choice"><input type="checkbox" value="페퍼로니">페퍼로니</label>
+        <label class="half-choice"><input type="checkbox" value="양파">양파</label>
+        <label class="half-choice"><input type="checkbox" value="블랙올리브">블랙올리브</label>
+      </div>
+      <p class="half-note">각 피자에 최대 5개까지 추가할 수 있습니다. 추가 토핑 금액은 실제 주문 단계에서 확인해 주세요.</p>
+    </section>
+
+    <section class="half-card">
+      <div class="half-card-head"><h2>5. 옵션 변경</h2><span>선택 사항</span></div>
+      <div class="half-card-head"><h3>소스</h3><span>토마토소스에만 소스 많이 적용</span></div>
+      <div class="half-select-row">
+        <label><input type="radio" name="sauce" value="보통" checked>보통</label><label><input type="radio" name="sauce" value="조금">조금</label><label><input type="radio" name="sauce" value="많이">많이</label><label><input type="radio" name="sauce" value="제외">제외</label>
+      </div>
+      <div class="half-card-head" style="margin-top:22px"><h3>치즈</h3></div>
+      <div class="half-select-row">
+        <label><input type="radio" name="cheese" value="보통" checked>보통</label><label><input type="radio" name="cheese" value="조금">조금</label><label><input type="radio" name="cheese" value="제외">제외</label>
+      </div>
+      <div class="half-card-head" style="margin-top:22px"><h3>컷팅</h3></div>
+      <div class="half-select-row">
+        <label><input type="radio" name="cut" value="기본 8조각" checked>기본 (8조각)</label><label><input type="radio" name="cut" value="6조각">6조각</label><label><input type="radio" name="cut" value="사각컷팅">사각컷팅</label><label><input type="radio" name="cut" value="10조각">10조각</label>
+      </div>
+    </section>
+
+    <section class="half-card">
+      <div class="half-card-head"><h2>6. 피자 수량</h2><span>최대 5판</span></div>
+      <div class="half-select-row"><button type="button" id="qty-minus">−</button><strong id="qty-value">1</strong><button type="button" id="qty-plus">+</button></div>
+    </section>
+
+    <section class="half-card">
+      <div class="half-card-head"><h2>7. 사이드 메뉴</h2><span>선택 사항</span></div>
+      <div class="half-grid">
+        <label class="half-choice"><input type="checkbox" value="바베큐립 콤보">바베큐립 콤보 <small>13,900원</small></label>
+        <label class="half-choice"><input type="checkbox" value="메가 초코칩 쿠키">메가 초코칩 쿠키 <small>11,500원</small></label>
+        <label class="half-choice"><input type="checkbox" value="더블 초코칩 브라우니">더블 초코칩 브라우니 <small>12,900원</small></label>
+        <label class="half-choice"><input type="checkbox" value="치킨 스트립">치킨 스트립 <small>9,900원</small></label>
+        <label class="half-choice"><input type="checkbox" value="파파스 윙">파파스 윙 <small>9,900원</small></label>
+        <label class="half-choice"><input type="checkbox" value="치즈 스틱">치즈 스틱 <small>9,900원</small></label>
+      </div>
+    </section>
+
+    <section class="half-card">
+      <div class="half-card-head"><h2>8. 음료 &amp; 소스</h2><span>선택 사항</span></div>
+      <div class="half-grid">
+        <label class="half-choice"><input type="checkbox" value="코카-콜라 500ml">코카-콜라 500ml <small>1,800원</small></label>
+        <label class="half-choice"><input type="checkbox" value="코카-콜라 1.25L">코카-콜라 1.25L <small>2,500원</small></label>
+        <label class="half-choice"><input type="checkbox" value="코카-콜라 제로 500ml">코카-콜라 제로 500ml <small>1,800원</small></label>
+        <label class="half-choice"><input type="checkbox" value="스프라이트 500ml">스프라이트 500ml <small>1,800원</small></label>
+        <label class="half-choice"><input type="checkbox" value="프레쉬 피클">프레쉬 피클 <small>600원</small></label>
+        <label class="half-choice"><input type="checkbox" value="갈릭 디핑소스">갈릭 디핑소스 <small>500원</small></label>
+      </div>
+    </section>
+  </main>
+
+  <aside class="half-summary">
+    <div class="half-summary-inner">
+      <div class="half-summary-pic"><img id="summary-left" src="./img/수퍼 파파스.png" alt=""><img id="summary-right" src="./img/수퍼 파파스.png" alt=""></div>
+      <div class="half-summary-info"><b id="summary-name">피자 두 종류를 선택해 주세요.</b><small id="summary-options">라지 · 오리지널 · 1판</small></div>
+      <div class="half-summary-price"><small>하프앤하프 추가 비용 포함</small><strong>주문 시 확인</strong></div>
+      <button class="half-cart-btn" type="button" id="half-cart">장바구니 담기</button>
+    </div>
+  </aside>
+  <div class="half-notice" id="half-notice">피자 두 종류를 먼저 선택해 주세요.</div>
+
+  <script>
+    (() => {
+      let activeSide = 'left';
+      let activeToppingSide = 'left';
+      let quantity = 1;
+      const products = {
+        '수퍼 파파스':'./img/수퍼 파파스.png',
+        '불닭 까르보 치킨':'./img/불닭 까르보 치킨.png',
+        '골든 체다 페퍼':'./img/골든 체다 페퍼.png',
+        '더블 핫 앤 스파이시 멕시칸':'./img/더블 핫 앤 스파이시 멕시칸.png',
+        '존스 페이버릿':'./img/존스 페이버릿.png',
+        '아이리쉬 포테이토':'./img/아이리쉬 포테이토.png',
+        '올미트':'./img/올미트.png',
+        '스파이시 치킨랜치':'./img/스파이시 치킨랜치.png'
+      };
+      const chosen = {left:'',right:''};
+      const $ = (s,root=document) => root.querySelector(s);
+      const $$ = (s,root=document) => [...root.querySelectorAll(s)];
+      function update() {
+        const left = chosen.left || '수퍼 파파스';
+        const right = chosen.right || '수퍼 파파스';
+        $('#preview-left').src = products[left];
+        $('#preview-right').src = products[right];
+        $('#summary-left').src = products[left];
+        $('#summary-right').src = products[right];
+        const name = chosen.left && chosen.right ? left + ' + ' + right : '피자 두 종류를 선택해 주세요.';
+        $('#preview-title').textContent = name;
+        $('#summary-name').textContent = name;
+        const size = $('input[name="size"]:checked').value;
+        const crust = $('input[name="crust"]:checked').value;
+        $('#summary-options').textContent = size + ' · ' + crust + ' · ' + quantity + '판';
+      }
+      function showPizzaSide(side) {
+        activeSide = side;
+        $$('.half-tab[data-side]').forEach(b=>b.classList.toggle('active',b.dataset.side===side));
+        $$('#pizza-choices input[type="radio"]').forEach(input=>input.name='pizza-'+side);
+        $$('#pizza-choices .half-pizza-card').forEach(card=>{
+          const input=$('input',card);
+          input.checked = input.value === (chosen[side] || '');
+        });
+      }
+      function showToppingSide(side) {
+        activeToppingSide=side;
+        $$('.half-tab[data-topping-side]').forEach(b=>b.classList.toggle('active',b.dataset.toppingSide===side));
+        $$('#topping-choices input').forEach(input=>{
+          input.checked = (window.halfToppings?.[side] || []).includes(input.value);
+        });
+      }
+      window.halfToppings={left:[],right:[]};
+      $$('.half-tab[data-side]').forEach(b=>b.addEventListener('click',()=>showPizzaSide(b.dataset.side)));
+      $$('.half-tab[data-topping-side]').forEach(b=>b.addEventListener('click',()=>showToppingSide(b.dataset.toppingSide)));
+      $$('#pizza-choices input').forEach(input=>input.addEventListener('change',()=>{
+        chosen[activeSide]=input.value;
+        update();
+      }));
+      $$('#topping-choices input').forEach(input=>input.addEventListener('change',()=>{
+        const list=window.halfToppings[activeToppingSide];
+        if(input.checked && list.length>=5){input.checked=false;alert('한쪽 피자에 토핑은 최대 5개까지 선택할 수 있습니다.');return;}
+        if(input.checked) list.push(input.value);
+        else window.halfToppings[activeToppingSide]=list.filter(x=>x!==input.value);
+      }));
+      $$('input[name="size"],input[name="crust"]').forEach(input=>input.addEventListener('change',update));
+      $('#qty-minus').addEventListener('click',()=>{quantity=Math.max(1,quantity-1);$('#qty-value').textContent=quantity;update();});
+      $('#qty-plus').addEventListener('click',()=>{quantity=Math.min(5,quantity+1);$('#qty-value').textContent=quantity;update();});
+      $('#half-cart').addEventListener('click',()=>{
+        const notice=$('#half-notice');
+        if(!chosen.left || !chosen.right) notice.textContent='피자 두 종류를 먼저 선택해 주세요.';
+        else notice.textContent='선택한 구성이 주문 리스트에 반영되었습니다. (시연용)';
+        notice.style.display='block';
+        setTimeout(()=>notice.style.display='none',2300);
+      });
+      showPizzaSide('left');
+      showToppingSide('left');
+      update();
+    })();
+  </script>
+</body>
+</html>
