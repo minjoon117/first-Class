@@ -24,7 +24,7 @@
 .side-page .side-cart-total strong{font-size:20px;color:#e60012}
 .side-page .side-cart-button{border:0;border-radius:8px;background:#e60012;color:#fff;padding:14px 24px;font-weight:700;cursor:pointer}
 .side-page .side-toast{display:none;position:fixed;z-index:150;left:50%;bottom:92px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:24px;font-size:13px}
-@media(max-width:700px){.side-page .side-cart-bar{padding:10px 12px}.side-page .side-cart-inner{gap:10px;flex-wrap:wrap}.side-page .side-cart-info{min-width:calc(100% - 10px)}.side-page .side-cart-total{margin-left:auto}.side-page .side-cart-total strong{font-size:17px}.side-page .side-cart-button{padding:12px 16px}}
+.side-page .side-cart-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:84px;overflow:auto}.side-page .side-cart-item{display:flex;align-items:center;gap:7px;background:#f6f6f6;border-radius:7px;padding:5px 7px;font-size:12px}.side-page .side-cart-item button{border:0;background:#fff;border-radius:4px;width:22px;height:22px;cursor:pointer;font-weight:700}.side-page .side-cart-item .remove{color:#e60012}.side-page .side-cart-info{min-width:0}.side-page .side-cart-bar{max-height:190px;overflow:auto}\n@media(max-width:700px){.side-page .side-cart-bar{padding:10px 12px}.side-page .side-cart-inner{gap:10px;flex-wrap:wrap}.side-page .side-cart-info{min-width:calc(100% - 10px)}.side-page .side-cart-total{margin-left:auto}.side-page .side-cart-total strong{font-size:17px}.side-page .side-cart-button{padding:12px 16px}}
 </style>
 </head>
 <body class="menu-page side-page">
@@ -168,14 +168,82 @@
   </div>
 </article></div></section>
 </main>
-<aside class="side-cart-bar"><div class="side-cart-inner"><div class="side-cart-info"><strong id="side-cart-count">선택한 메뉴 0개</strong><small id="side-cart-names">원하는 사이드 메뉴를 담아보세요.</small></div><div class="side-cart-total"><small>선택 금액</small><strong id="side-cart-total">0원</strong></div><button class="side-cart-button" id="side-cart-submit" type="button">선택 완료</button></div></aside>
+<aside class="side-cart-bar"><div class="side-cart-inner"><div class="side-cart-info"><strong id="side-cart-count">선택한 메뉴 0개 / 최대 10개</strong><small id="side-cart-names">원하는 사이드 메뉴를 담아보세요.</small><div class="side-cart-items" id="side-cart-items"></div></div><div class="side-cart-total"><small>선택 금액</small><strong id="side-cart-total">0원</strong></div><button class="side-cart-button" id="side-cart-submit" type="button">선택 완료</button></div></aside>
 <div class="side-toast" id="side-toast">메뉴를 담았습니다.</div>
 <script>
-(()=>{const grid=document.getElementById('side-grid');const selected=new Map();const won=n=>n.toLocaleString('ko-KR')+'원';
-grid.addEventListener('click',e=>{const btn=e.target.closest('.side-add');if(!btn)return;const card=btn.closest('.side-product');const name=card.dataset.name;const price=Number(card.dataset.price);selected.set(name,{price,qty:(selected.get(name)?.qty||0)+1});btn.textContent='담김 ✓';btn.classList.add('selected');update();const toast=document.getElementById('side-toast');toast.textContent=name+' 메뉴를 담았습니다.';toast.style.display='block';setTimeout(()=>toast.style.display='none',1400);});
-function update(){let count=0,total=0;for(const [name,item] of selected){count+=item.qty;total+=item.price*item.qty;}document.getElementById('side-cart-count').textContent='선택한 메뉴 '+count+'개';document.getElementById('side-cart-names').textContent=[...selected].map(([name,v])=>name+' '+v.qty+'개').join(' · ')||'원하는 사이드 메뉴를 담아보세요.';document.getElementById('side-cart-total').textContent=won(total);}
-document.getElementById('side-sort').addEventListener('change',e=>{const cards=[...grid.children];cards.sort((a,b)=>e.target.value==='low'?Number(a.dataset.price)-Number(b.dataset.price):e.target.value==='high'?Number(b.dataset.price)-Number(a.dataset.price):Number(a.dataset.price)-Number(b.dataset.price));if(e.target.value==='default')cards.sort((a,b)=>[...grid.children].indexOf(a)-[...grid.children].indexOf(b));cards.forEach(card=>grid.appendChild(card));});
-document.getElementById('side-cart-submit').addEventListener('click',()=>{const toast=document.getElementById('side-toast');toast.textContent=selected.size?'선택한 메뉴가 주문 리스트에 반영되었습니다. (시연용)':'먼저 메뉴를 담아주세요.';toast.style.display='block';setTimeout(()=>toast.style.display='none',1800);});
+(()=> {
+  const grid=document.getElementById('side-grid');
+  const selected=new Map();
+  const won=n=>n.toLocaleString('ko-KR')+'원';
+  const maxCount=10;
+  const toast=(message)=>{
+    const el=document.getElementById('side-toast');
+    el.textContent=message;
+    el.style.display='block';
+    clearTimeout(window.sideToastTimer);
+    window.sideToastTimer=setTimeout(()=>el.style.display='none',1600);
+  };
+  const countAll=()=>[...selected.values()].reduce((sum,item)=>sum+item.qty,0);
+
+  grid.addEventListener('click',e=>{
+    const btn=e.target.closest('.side-add');
+    if(!btn)return;
+    const card=btn.closest('.side-product');
+    const name=card.dataset.name;
+    const price=Number(card.dataset.price);
+    if(countAll()>=maxCount){toast('사이드 메뉴는 최대 10개까지 담을 수 있습니다.');return;}
+    const item=selected.get(name)||{price,qty:0};
+    item.qty++;
+    selected.set(name,item);
+    update();
+    toast(name+' 메뉴를 담았습니다.');
+  });
+
+  document.getElementById('side-cart-items').addEventListener('click',e=>{
+    const control=e.target.closest('button');
+    if(!control)return;
+    const name=control.dataset.name;
+    const item=selected.get(name);
+    if(!item)return;
+    if(control.classList.contains('remove')) selected.delete(name);
+    else if(control.dataset.action==='minus'){
+      item.qty--;
+      if(item.qty<=0)selected.delete(name);
+      else selected.set(name,item);
+    } else if(control.dataset.action==='plus'){
+      if(countAll()>=maxCount){toast('사이드 메뉴는 최대 10개까지 담을 수 있습니다.');return;}
+      item.qty++;
+      selected.set(name,item);
+    }
+    update();
+  });
+
+  function update(){
+    let count=0,total=0;
+    for(const item of selected.values()){count+=item.qty;total+=item.price*item.qty;}
+    document.getElementById('side-cart-count').textContent='선택한 메뉴 '+count+'개 / 최대 10개';
+    document.getElementById('side-cart-names').textContent=selected.size?[...selected].map(([name,item])=>name+' '+item.qty+'개').join(' · '):'원하는 사이드 메뉴를 담아보세요.';
+    document.getElementById('side-cart-total').textContent=won(total);
+    const list=document.getElementById('side-cart-items');
+    list.innerHTML=[...selected].map(([name,item])=>'<div class="side-cart-item"><span>'+name+' · '+won(item.price)+'</span><button type="button" data-action="minus" data-name="'+name+'" aria-label="'+name+' 수량 줄이기">−</button><b>'+item.qty+'</b><button type="button" data-action="plus" data-name="'+name+'" aria-label="'+name+' 수량 늘리기">+</button><button type="button" class="remove" data-name="'+name+'" aria-label="'+name+' 삭제">×</button></div>').join('');
+    document.querySelectorAll('.side-product').forEach(card=>{
+      const item=selected.get(card.dataset.name);
+      const btn=card.querySelector('.side-add');
+      btn.textContent=item?'담김 '+item.qty+'개':'담기';
+      btn.classList.toggle('selected',!!item);
+    });
+  }
+
+  document.getElementById('side-sort').addEventListener('change',e=>{
+    const cards=[...grid.children];
+    const original=[...grid.children];
+    cards.sort((a,b)=>e.target.value==='low'?Number(a.dataset.price)-Number(b.dataset.price):e.target.value==='high'?Number(b.dataset.price)-Number(a.dataset.price):original.indexOf(a)-original.indexOf(b));
+    cards.forEach(card=>grid.appendChild(card));
+  });
+  document.getElementById('side-cart-submit').addEventListener('click',()=>{
+    toast(selected.size?'선택한 메뉴가 주문 리스트에 반영되었습니다. (시연용)':'먼저 메뉴를 담아주세요.');
+  });
+  update();
 })();
 </script>
 </body></html>
