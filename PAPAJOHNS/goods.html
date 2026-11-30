@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>굿즈/한정 상품 - 파파존스</title>
+<link rel="stylesheet" href="./CSS/main.css?v=20261130-goods">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+<style>
+.goods-page .menu-hero{min-height:270px}.goods-page .menu-hero-img img{object-fit:contain}.goods-page .menu-list{padding:28px 0 150px}.goods-page .menu-list-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.goods-page .menu-list-card .menu-list-img img{object-fit:contain}.goods-page .goods-note{width:min(1200px,92%);margin:24px auto 0;padding:18px 22px;background:#f7f7f7;border-radius:10px;color:#666;font-size:14px;line-height:1.7}.goods-page .goods-control{display:flex;align-items:center;gap:10px;margin-top:14px}.goods-page .goods-control button{height:36px;min-width:36px;border:1px solid #ddd;border-radius:6px;background:#fff;font-size:19px;font-weight:700;cursor:pointer}.goods-page .goods-control .goods-add{flex:1;border:0;background:#e60012;color:#fff;font-size:14px}.goods-page .goods-control button:disabled{opacity:.35;cursor:not-allowed}.goods-page .goods-cart{position:fixed;z-index:120;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;box-shadow:0 -5px 20px #00000012;padding:14px 24px}.goods-page .goods-cart-inner{width:min(1100px,100%);margin:auto;display:flex;align-items:center;gap:20px}.goods-page .goods-cart-info{flex:1}.goods-page .goods-cart-info small{display:block;color:#777;margin-top:5px}.goods-page .goods-total{white-space:nowrap;text-align:right}.goods-page .goods-total small{display:block;color:#777}.goods-page .goods-total strong{font-size:20px;color:#e60012}.goods-page .goods-submit{border:0;border-radius:8px;background:#e60012;color:white;padding:14px 24px;font-weight:700;cursor:pointer}
+@media(max-width:700px){.goods-page .menu-list-grid{grid-template-columns:1fr}.goods-page .goods-cart-inner{gap:10px;flex-wrap:wrap}.goods-page .goods-cart-info{min-width:100%}.goods-page .goods-total{margin-left:auto}.goods-page .goods-submit{padding:12px 16px}}
+</style>
+</head>
+<body class="menu-page goods-page">
+<div class="top-util"><div class="top-util-inner"><div class="top-util-right"><a href="#login">로그인</a><span class="divider">|</span><a href="#signup">회원가입</a></div></div></div>
+<header class="site-header">
+<a class="brand-logo" href="./index.html">PAPA JOHNS</a>
+<nav class="main-nav">
+<div class="nav-item"><a href="./menu.html" class="active">메뉴</a><ul class="dropdown"><li><a href="./menu.html#pizza-list">피자</a></li><li><a href="./half.html">하프앤하프</a></li><li><a href="./side.html">사이드</a></li><li><a href="./drink.html">음료/소스</a></li><li><a href="./goods.html">굿즈/한정 상품</a></li></ul></div>
+<div class="nav-item"><a href="./index.html#events">이벤트·할인</a></div><div class="nav-item"><a href="./ecoupon.html">E-쿠폰주문</a></div><div class="nav-item"><a href="./store.html">매장찾기</a></div><div class="nav-item"><a href="./customer.html">고객센터</a></div><div class="nav-item"><a href="./company.html">회사소개</a></div>
+</nav><div class="header-tools"><a href="./menu.html"><span class="material-symbols-outlined">arrow_back</span> 메뉴</a></div>
+</header>
+<main>
+<section class="menu-hero"><div class="menu-hero-text"><p class="menu-hero-sub">더 맛있는 피자, 파파존스</p><h1>GOODS <span>& LIMITED</span></h1><p class="menu-hero-desc">파파존스의 한정판 콜라보 굿즈를 만나보세요.</p></div><div class="menu-hero-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/3227.png" alt="쿠키런 오븐스매시 콜라보 굿즈"></div></section>
+<section class="menu-category" aria-label="메뉴 카테고리"><div class="category-tabs"><a class="cat-tab" href="./menu.html#pizza-list">피자</a><a class="cat-tab" href="./half.html">하프앤하프</a><a class="cat-tab" href="./side.html">사이드</a><a class="cat-tab" href="./drink.html">음료/소스</a><a class="cat-tab active" href="./goods.html">굿즈/한정 상품</a></div></section>
+<div class="drink-section-title" style="width:min(1200px,92%);margin:36px auto 18px;display:flex;align-items:center;gap:12px"><h2 style="font-size:24px;margin:0">콜라보 굿즈</h2><span style="font-size:13px;color:#777">총 1개 상품</span></div>
+<section class="menu-list"><div class="menu-list-grid">
+<article class="menu-list-card goods-product" data-price="2500"><div class="menu-list-img"><img src="https://imgcdn4.pji.co.kr/pc/img/side/3227.png" alt="쿠키런: 오븐스매시 굿즈" loading="lazy"></div><div class="menu-list-info"><h3>쿠키런: 오븐스매시 굿즈</h3><p>포토카드(진영별 3종 중 랜덤 1종 및 크리스탈 3,000개 쿠폰) + 더블 레이어 아크릴 키링(4종 중 랜덤 1종)</p><div class="menu-list-price"><span>2,500원</span></div><div class="goods-control"><button type="button" id="goods-minus" aria-label="수량 줄이기" disabled>−</button><strong id="goods-qty">0</strong><button type="button" id="goods-plus" aria-label="수량 늘리기">+</button><button type="button" class="goods-add" id="goods-add">담기</button></div></div></article>
+</div></section>
+<div class="goods-note">※ 쿠키런: 오븐스매시 콜라보 한정 굿즈입니다. 포토카드와 아크릴 키링은 각각 랜덤으로 제공되는 구성입니다.<br>※ 실제 판매 및 재고 여부는 파파존스 공식 판매처에서 확인해 주세요.</div>
+</main>
+<aside class="goods-cart"><div class="goods-cart-inner"><div class="goods-cart-info"><strong id="goods-count">선택한 메뉴 0개 / 최대 10개</strong><small>쿠키런: 오븐스매시 굿즈</small></div><div class="goods-total"><small>선택 금액</small><strong id="goods-total">0원</strong></div><button type="button" class="goods-submit" id="goods-submit">선택 완료</button></div></aside>
+<script>
+(()=>{let qty=0;const price=2500,qtyEl=document.getElementById('goods-qty'),minus=document.getElementById('goods-minus'),plus=document.getElementById('goods-plus'),add=document.getElementById('goods-add');function update(){qtyEl.textContent=qty;minus.disabled=qty===0;plus.disabled=qty>=10;document.getElementById('goods-count').textContent='선택한 메뉴 '+qty+'개 / 최대 10개';document.getElementById('goods-total').textContent=(qty*price).toLocaleString('ko-KR')+'원'}function increase(){if(qty>=10){alert('굿즈는 최대 10개까지 담을 수 있습니다.');return}qty++;update()}minus.addEventListener('click',()=>{qty=Math.max(0,qty-1);update()});plus.addEventListener('click',increase);add.addEventListener('click',increase);document.getElementById('goods-submit').addEventListener('click',()=>alert(qty?'굿즈 '+qty+'개를 선택했습니다. 실제 결제는 연결되지 않은 시연용 기능입니다.':'먼저 굿즈를 담아주세요.'));update()})();
+</script>
+</body>
+</html>
