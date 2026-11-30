@@ -132,10 +132,18 @@
 
       <section class="order-option-card">
         <div class="order-option-head"><h2>3. 토핑 추가</h2><span>선택 사항</span></div>
+        <h3 style="font-size:15px;margin:0 0 12px">고기 토핑</h3>
+        <div class="order-choice-grid three">
+          <label class="order-choice"><input type="checkbox" name="topping" value="그릴드 치킨" data-price="1500">그릴드 치킨 <small>+1,500원</small></label>
+          <label class="order-choice"><input type="checkbox" name="topping" value="베이컨" data-price="1500">베이컨 <small>+1,500원</small></label>
+          <label class="order-choice"><input type="checkbox" name="topping" value="비프" data-price="1500">비프 <small>+1,500원</small></label>
+          <label class="order-choice"><input type="checkbox" name="topping" value="이탈리안소시지" data-price="1500">이탈리안소시지 <small>+1,500원</small></label>
+          <label class="order-choice"><input type="checkbox" name="topping" value="페퍼로니" data-price="1500">페퍼로니 <small>+1,500원</small></label>
+          <label class="order-choice"><input type="checkbox" name="topping" value="햄" data-price="1500">햄 <small>+1,500원</small></label>
+        </div>
+        <h3 style="font-size:15px;margin:22px 0 12px">기타 토핑</h3>
         <div class="order-choice-grid three">
           <label class="order-choice"><input type="checkbox" name="topping" value="치즈 추가">치즈 추가</label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="페퍼로니 추가">페퍼로니 추가</label>
-          <label class="order-choice"><input type="checkbox" name="topping" value="베이컨 추가">베이컨 추가</label>
           <label class="order-choice"><input type="checkbox" name="topping" value="버섯 추가">버섯 추가</label>
           <label class="order-choice"><input type="checkbox" name="topping" value="올리브 추가">올리브 추가</label>
           <label class="order-choice"><input type="checkbox" name="topping" value="양파 추가">양파 추가</label>
@@ -208,7 +216,8 @@
         const size = document.querySelector('input[name="size"]:checked').value;
         const crust = document.querySelector('input[name="crust"]:checked').value;
         const extras = [...document.querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
-        const total = price[size === "L" ? 0 : 1] * quantity;
+        const toppingTotal = [...document.querySelectorAll('input[name="topping"]:checked')].reduce((sum, input) => sum + Number(input.dataset.price || 0), 0);
+        const total = (price[size === "L" ? 0 : 1] + toppingTotal) * quantity;
         document.getElementById("qty-value").textContent = quantity;
         document.getElementById("summary-options").textContent = [size,crust,...extras,"수량 "+quantity].join(" · ");
         document.getElementById("summary-price").textContent = won(total);
