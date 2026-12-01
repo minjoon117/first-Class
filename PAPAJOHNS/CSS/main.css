@@ -2711,3 +2711,9 @@ button {
     width: min(100%, 360px);
   }
 }
+
+
+/* 메뉴 필터에서 숨김 처리 */
+.menu-list-card[hidden] {
+    display: none !important;
+}
