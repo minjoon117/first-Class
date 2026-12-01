@@ -260,6 +260,55 @@
 
     </main>
 
+
+    <!-- 간편 주문 팝업 -->
+    <div class="quick-order-modal" id="quick-order-modal" aria-hidden="true">
+        <div class="quick-order-backdrop" data-quick-close></div>
+        <section class="quick-order-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-order-title">
+            <button class="quick-order-close" type="button" aria-label="간편 주문 닫기" data-quick-close>×</button>
+            <h2 id="quick-order-title">간편 주문하기</h2>
+            <div class="quick-product">
+                <img class="quick-product-image" src="" alt="">
+                <div class="quick-product-info">
+                    <h3 class="quick-product-name"></h3>
+                    <p class="quick-product-desc"></p>
+                    <p class="quick-product-basic"><strong>기본 토핑</strong><span>상품별 상세 토핑 정보는 상세 주문에서 확인할 수 있습니다.</span></p>
+                </div>
+            </div>
+            <div class="quick-order-section">
+                <div class="quick-section-heading"><h3>1. 크러스트 선택</h3><span>원하는 도우를 선택해 주세요.</span></div>
+                <div class="quick-crust-options">
+                    <label><input type="radio" name="quick-crust" value="오리지널" checked><span>오리지널</span></label>
+                    <label><input type="radio" name="quick-crust" value="씬"><span>씬</span></label>
+                    <label><input type="radio" name="quick-crust" value="치즈롤"><span>치즈롤</span></label>
+                    <label><input type="radio" name="quick-crust" value="골드링"><span>골드링</span></label>
+                    <label><input type="radio" name="quick-crust" value="스파이시 갈릭 치즈롤"><span>스파이시 갈릭 치즈롤</span></label>
+                    <label><input type="radio" name="quick-crust" value="크루아상"><span>크루아상</span></label>
+                    <label><input type="radio" name="quick-crust" value="체다치즈롤"><span>체다치즈롤</span></label>
+                </div>
+            </div>
+            <div class="quick-order-section">
+                <div class="quick-section-heading"><h3>2. 사이즈 선택</h3><span>원하는 사이즈를 선택해 주세요.</span></div>
+                <div class="quick-size-options"></div>
+            </div>
+            <div class="quick-order-section quick-quantity-row">
+                <h3>3. 피자 수량</h3>
+                <div class="quick-quantity-control">
+                    <button type="button" class="quick-quantity-minus" aria-label="수량 감소">−</button>
+                    <output class="quick-quantity">1</output>
+                    <button type="button" class="quick-quantity-plus" aria-label="수량 증가">＋</button>
+                </div>
+            </div>
+            <div class="quick-order-bottom">
+                <div class="quick-total"><span>총 주문 금액</span><strong class="quick-total-price">0원</strong></div>
+                <div class="quick-order-actions">
+                    <a href="./login.html" class="quick-cart-button">장바구니</a>
+                    <a href="./login.html" class="quick-submit-button">주문하기</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-logo">PAPA JOHNS</div>
@@ -308,6 +357,104 @@
                         card.hidden = !visible;
                     });
                 });
+            });
+        })();
+
+        // 간편 주문 팝업
+        (() => {
+            const modal = document.querySelector("#quick-order-modal");
+            if (!modal) return;
+
+            const productImage = modal.querySelector(".quick-product-image");
+            const productName = modal.querySelector(".quick-product-name");
+            const productDesc = modal.querySelector(".quick-product-desc");
+            const sizeOptions = modal.querySelector(".quick-size-options");
+            const quantityOutput = modal.querySelector(".quick-quantity");
+            const totalPrice = modal.querySelector(".quick-total-price");
+            let prices = {};
+            let quantity = 1;
+            let selectedSize = "L";
+
+            const won = value => Number(value || 0).toLocaleString("ko-KR") + "원";
+
+            function updateTotal() {
+                quantityOutput.textContent = quantity;
+                totalPrice.textContent = won((prices[selectedSize] || 0) * quantity);
+            }
+
+            function openQuickOrder(button) {
+                const card = button.closest(".menu-list-card");
+                if (!card) return;
+
+                const image = card.querySelector(".menu-list-img img");
+                const title = card.querySelector(".menu-list-info h3");
+                const description = card.querySelector(".menu-list-info > p");
+                const priceText = card.querySelector(".menu-list-price")?.textContent || "";
+                const lPrice = priceText.match(/L\s*([\d,]+)\s*원/i);
+                const fPrice = priceText.match(/F\s*([\d,]+)\s*원/i);
+
+                prices = {
+                    L: lPrice ? Number(lPrice[1].replace(/,/g, "")) : 0,
+                    F: fPrice ? Number(fPrice[1].replace(/,/g, "")) : 0
+                };
+                selectedSize = "L";
+                quantity = 1;
+
+                productImage.src = image?.src || "";
+                productImage.alt = image?.alt || "";
+                productName.textContent = title?.childNodes[0]?.textContent.trim() || "피자";
+                productDesc.textContent = description?.textContent.trim() || "";
+
+                sizeOptions.innerHTML = "";
+                [["L", "라지"], ["F", "패밀리"]].forEach(([size, label]) => {
+                    if (!prices[size]) return;
+                    const option = document.createElement("label");
+                    option.className = "quick-size-option" + (size === selectedSize ? " is-selected" : "");
+                    option.innerHTML = '<input type="radio" name="quick-size" value="' + size + '"' + (size === selectedSize ? " checked" : "") + '><span>' + label + '</span><small>' + won(prices[size]) + '</small>';
+                    option.querySelector("input").addEventListener("change", () => {
+                        selectedSize = size;
+                        sizeOptions.querySelectorAll(".quick-size-option").forEach(item => item.classList.toggle("is-selected", item === option));
+                        updateTotal();
+                    });
+                    sizeOptions.appendChild(option);
+                });
+
+                modal.classList.add("is-open");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.classList.add("quick-order-open");
+                updateTotal();
+            }
+
+            document.querySelectorAll(".btn-quick").forEach(button => {
+                button.addEventListener("click", event => {
+                    event.preventDefault();
+                    openQuickOrder(button);
+                });
+            });
+
+            modal.querySelectorAll("[data-quick-close]").forEach(button => {
+                button.addEventListener("click", () => {
+                    modal.classList.remove("is-open");
+                    modal.setAttribute("aria-hidden", "true");
+                    document.body.classList.remove("quick-order-open");
+                });
+            });
+
+            modal.querySelector(".quick-quantity-minus").addEventListener("click", () => {
+                quantity = Math.max(1, quantity - 1);
+                updateTotal();
+            });
+            modal.querySelector(".quick-quantity-plus").addEventListener("click", () => {
+                quantity = Math.min(5, quantity + 1);
+                updateTotal();
+            });
+
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && modal.classList.contains("is-open")) {
+                    modal.classList.remove("is-open");
+                    modal.setAttribute("aria-hidden", "true");
+                    document.body.classList.remove("quick-order-open");
+                }
             });
         })();
     </script>
