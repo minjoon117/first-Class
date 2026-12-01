@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
   <style>
     .order-options-wrap{width:min(1100px,calc(100% - 40px));margin:34px auto 210px}
+    .order-product-heading-row{display:flex;align-items:center;gap:18px;margin:0 0 8px}
+    .order-product-image{width:118px;height:96px;object-fit:contain;flex:none;border-radius:10px;background:#fff}
+    .order-product-heading-row h1{margin:0}
+    .order-fixed-preview img{object-fit:contain}
+
     .order-options-title{font-size:25px;margin:0 0 8px;color:#222}
     .order-options-desc{color:#777;font-size:14px;margin:0 0 26px}
     .order-option-card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:24px;margin:0 0 16px}
@@ -48,6 +53,8 @@
     .order-cart-notice{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:200;padding:12px 20px;border-radius:30px;background:#222;color:#fff;font-size:13px;display:none}
     @media(max-width:700px){
       .order-options-wrap{width:calc(100% - 24px);margin-top:24px}
+      .order-product-heading-row{gap:12px}
+      .order-product-image{width:88px;height:76px}
       .order-option-card{padding:18px}
       .order-choice-grid.three,.order-choice-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
       .order-fixed-list{padding:10px 12px}
@@ -112,7 +119,7 @@
   <main class="order-detail-wrap">
     <div class="order-page-heading">
       <p>ORDER</p>
-      <h1 id="order-product-name">상세 주문</h1>
+      <div class="order-product-heading-row"><img class="order-product-image" id="order-product-image" src="./img/수퍼 파파스.png" alt="수퍼 파파스"><h1 id="order-product-name">상세 주문</h1></div>
       <a href="./menu.html">메뉴 목록으로 돌아가기</a>
     </div>
 
@@ -251,7 +258,7 @@
 
   <aside class="order-fixed-list" aria-label="고정 주문 리스트">
     <div class="order-fixed-inner">
-      <div class="order-fixed-preview"><img src="./img/주문 리스트.png" alt="주문 리스트 미리보기"></div>
+      <div class="order-fixed-preview"><img id="summary-product-image" src="./img/수퍼 파파스.png" alt="선택한 피자"></div>
       <div class="order-fixed-info"><strong id="summary-name">선택한 피자</strong><p id="summary-options">라지 · 오리지널 · 수량 1</p></div>
       <div class="order-fixed-total"><small>예상 주문 금액</small><strong id="summary-price">-</strong></div>
       <button class="order-add-cart" type="button" id="add-cart">장바구니 담기</button>
@@ -261,6 +268,22 @@
 
   <script>
     (() => {
+      const productImages = {
+        "수퍼 파파스": "./img/수퍼 파파스.png",
+        "불닭 까르보 치킨": "./img/불닭 까르보 치킨.png",
+        "골든 체다 페퍼": "./img/골든 체다 페퍼.png",
+        "더블 핫 앤 스파이시 멕시칸": "./img/더블 핫 앤 스파이시 멕시칸.png",
+        "스파이시 이탈리안": "./img/스파이시 이탈리안.png",
+        "존스 페이버릿": "./img/존스 페이버릿.png",
+        "아이리쉬 포테이토": "./img/아이리쉬 포테이토.png",
+        "올미트": "./img/올미트.png",
+        "스파이시 치킨 랜치": "./img/스파이시 치킨랜치.png",
+        "치킨 바비큐": "./img/치킨 바베큐.png",
+        "마가리타": "./img/마가리타.png",
+        "페퍼로니": "./img/페퍼로니.png",
+        "그린잇 식물성 마가리타": "https://imgcdn4.pji.co.kr/pc/img/menu/detail/2861_10.png",
+        "그린잇 식물성 가든스페셜": "https://imgcdn4.pji.co.kr/pc/img/menu/detail/2863_10.png"
+      };
       const products = {
         "수퍼 파파스": { L: 28500, F: 33900, sizes: ["레귤러", "L", "F", "파티"] },
         "불닭 까르보 치킨": { L: 29500, F: 34900, sizes: ["L", "F", "파티"] },
@@ -280,6 +303,13 @@
       const price = { ...productInfo, 레귤러: 19900, 파티: 42500 };
       const name = document.getElementById("order-product-name");
       name.textContent = product;
+      const productImage = productImages[product] || "./img/수퍼 파파스.png";
+      const mainProductImage = document.getElementById("order-product-image");
+      const summaryProductImage = document.getElementById("summary-product-image");
+      mainProductImage.src = productImage;
+      mainProductImage.alt = product;
+      summaryProductImage.src = productImage;
+      summaryProductImage.alt = product;
       document.title = product + " 상세 주문 - 파파존스";
       document.getElementById("summary-name").textContent = product;
       const sizeLabels = document.querySelectorAll("[data-size-option]");
