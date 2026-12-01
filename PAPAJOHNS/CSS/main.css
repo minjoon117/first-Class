@@ -2773,3 +2773,34 @@ body.quick-order-open { overflow: hidden; }
   .quick-total-price { font-size: 25px; }
   .quick-order-actions a { flex: 1; min-width: 0; }
 }
+
+
+/* ===== 파파존스 공식 로고 ===== */
+.brand-logo {
+    display: block;
+    flex: 0 0 148px;
+    width: 148px;
+    height: 42px;
+    overflow: hidden;
+    background: url("../img/파파존스 로고.png") center / contain no-repeat;
+    font-size: 0;
+    line-height: 0;
+}
+
+.footer-logo {
+    width: 148px;
+    height: 42px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    background: url("../img/파파존스 로고.png") left center / contain no-repeat;
+    font-size: 0;
+    line-height: 0;
+}
+
+@media (max-width: 680px) {
+    .brand-logo {
+        flex-basis: 132px;
+        width: 132px;
+        height: 38px;
+    }
+}
