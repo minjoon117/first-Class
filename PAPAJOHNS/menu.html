@@ -259,19 +259,16 @@
     </footer>
 
     <script>
-        // 피자 메뉴 필터: 전체 / NEW / BEST / 스페셜티 / 클래식
+        // 피자 메뉴 필터
         (() => {
             const filterButtons = document.querySelectorAll(".filter-btn");
             const menuCards = document.querySelectorAll(".menu-list-card");
 
             filterButtons.forEach((button) => {
                 button.addEventListener("click", () => {
-                    const filter = button.textContent.trim().toUpperCase();
+                    const filter = button.textContent.trim();
 
-                    if (!["전체", "NEW", "BEST", "스페셜티", "클래식", "GREEN EAT"].includes(filter)) return;
-
-                    filterButtons.forEach((item) => item.classList.remove("active"));
-                    button.classList.add("active");
+                    filterButtons.forEach((item) => item.classList.toggle("active", item === button));
 
                     menuCards.forEach((card) => {
                         const isNew = card.querySelector(".tag.new") !== null;
@@ -279,6 +276,7 @@
                         const isGreenEat = card.classList.contains("green-eat");
                         const isSpecialty = card.classList.contains("specialty");
                         const isClassic = card.classList.contains("classic");
+
                         const visible =
                             filter === "전체" ||
                             (filter === "NEW" && isNew) ||
@@ -287,7 +285,7 @@
                             (filter === "클래식" && isClassic) ||
                             (filter === "GREEN EAT" && isGreenEat);
 
-                        card.style.display = visible ? "" : "none";
+                        card.hidden = !visible;
                     });
                 });
             });
