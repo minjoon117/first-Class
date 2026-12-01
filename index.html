@@ -164,51 +164,15 @@
       position: relative;
     }
     .papa-visual { background: #a71920; }
-    .papa-sheet {
-      width: 74%;
-      min-height: 185px;
-      padding: 23px 20px;
-      background: #fffaf0;
-      box-shadow: 10px 12px 0 rgba(65,0,0,.18);
-      transform: rotate(-3deg);
+    .project-visual img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      object-position: center;
     }
-    .papa-logo { color: #a71920; font-size: clamp(19px, 3vw, 30px); font-weight: 800; letter-spacing: -.07em; }
-    .papa-rule { height: 5px; margin: 17px 0 12px; background: #a71920; }
-    .papa-lines { display: grid; gap: 7px; }
-    .papa-lines i { display: block; height: 6px; background: #ded8cb; }
-    .papa-lines i:nth-child(2) { width: 78%; }
-    .papa-lines i:nth-child(3) { width: 58%; }
-    .dyson-visual { background: #dce3e4; }
-    .dyson-orbit {
-      width: 190px;
-      height: 190px;
-      border: 1px solid rgba(42,59,67,.35);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-    .dyson-orbit::before, .dyson-orbit::after {
-      content: '';
-      position: absolute;
-      border: 1px solid rgba(42,59,67,.28);
-      border-radius: 50%;
-      transform: rotate(55deg);
-    }
-    .dyson-orbit::before { width: 230px; height: 90px; }
-    .dyson-orbit::after { width: 90px; height: 230px; }
-    .dyson-core {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #344b56;
-      color: #fff;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -.08em;
-    }
+    .dyson-visual img { object-position: top center; }
     .project-info { padding: 23px 25px 25px; }
     .project-type { color: #7c876f; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .project h3 { margin: 9px 0 8px; font-size: 22px; letter-spacing: -.055em; }
@@ -256,6 +220,7 @@
       .works-head { align-items: start; flex-direction: column; gap: 9px; }
       .project-grid { grid-template-columns: 1fr; gap: 15px; }
       .project-visual { min-height: 220px; }
+      .project-visual img { min-height: 220px; }
       .project-info p { min-height: 0; }
       footer .wrap { flex-direction: column; }
     }
@@ -277,7 +242,6 @@
   <main>
     <section class="hero wrap">
       <div>
-        <div class="eyebrow">DESIGN &amp; WEB PORTFOLIO</div>
         <h1>생각을 정리하고<br><span class="highlight">화면으로 만드는</span><br>박민준입니다.</h1>
         <p class="intro">디자인의 기본기를 바탕으로 웹 화면을 구성하고, 사용하기 편한 경험을 만드는 방법을 배우고 있습니다. 그래픽 디자인부터 웹 퍼블리싱까지 다양한 도구를 활용해 작업합니다.</p>
       </div>
@@ -285,7 +249,7 @@
     </section>
 
     <section class="profile wrap" id="about">
-      <h2>반갑습니다.</h2>
+      <h2>ABOUT</h2>
       <div class="profile-copy">
         <p><strong>박민준</strong><br>경민IT고등학교 디자인과</p>
         <p>컴퓨터그래픽스운용기능사 자격증을 보유하고 있으며, 포토샵과 일러스트를 활용한 그래픽 작업부터 피그마를 이용한 화면 설계, HTML·CSS·JS를 활용한 웹 제작까지 경험하고 있습니다.</p>
@@ -303,12 +267,8 @@
       </div>
       <div class="project-grid">
         <a class="project" href="PAPAJOHNS/index.html" target="_blank" rel="noopener">
-          <div class="project-visual papa-visual" aria-hidden="true">
-            <div class="papa-sheet">
-              <div class="papa-logo">PAPA JOHNS</div>
-              <div class="papa-rule"></div>
-              <div class="papa-lines"><i></i><i></i><i></i></div>
-            </div>
+          <div class="project-visual papa-visual">
+            <img src="./PAPAJOHNS/img/260922_americancombo_main.jpg" alt="파파존스 리뉴얼 사이트 메인에 사용한 아메리칸 콤보 이미지">
           </div>
           <div class="project-info">
             <div class="project-type">Website Renewal</div>
@@ -319,8 +279,8 @@
         </a>
 
         <a class="project" href="dyson/" target="_blank" rel="noopener">
-          <div class="project-visual dyson-visual" aria-hidden="true">
-            <div class="dyson-orbit"><div class="dyson-core">R3</div></div>
+          <div class="project-visual dyson-visual">
+            <img src="./dyson/01.png" alt="다이슨 R3 제품 상세페이지 첫 화면">
           </div>
           <div class="project-info">
             <div class="project-type">Product Detail Page</div>
@@ -329,11 +289,6 @@
             <div class="project-link">페이지 보기 <span>↗</span></div>
           </div>
         </a>
-      </div>
-      <div class="other-work">
-        <span>다른 작업</span>
-        <a href="BurgerKing/index.html" target="_blank" rel="noopener">버거킹 로그인 UI</a>
-        <a href="BurgerKing/password.html" target="_blank" rel="noopener">버거킹 비밀번호 재설정 UI</a>
       </div>
     </section>
   </main>
