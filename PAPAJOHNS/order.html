@@ -123,9 +123,11 @@
 
       <section class="order-option-card">
         <div class="order-option-head"><h2>1. 사이즈 선택</h2><span>필수 선택</span></div>
-        <div class="order-choice-grid">
-          <label class="order-choice"><input type="radio" name="size" value="L" checked><b>라지 (L)</b><small id="price-l"></small></label>
-          <label class="order-choice"><input type="radio" name="size" value="F"><b>패밀리 (F)</b><small id="price-f"></small></label>
+        <div class="order-choice-grid four" id="pizza-size-options">
+          <label class="order-choice" data-size-option="레귤러"><input type="radio" name="size" value="레귤러"><b>레귤러</b><small id="price-r"></small></label>
+          <label class="order-choice" data-size-option="L"><input type="radio" name="size" value="L" checked><b>라지 (L)</b><small id="price-l"></small></label>
+          <label class="order-choice" data-size-option="F"><input type="radio" name="size" value="F"><b>패밀리 (F)</b><small id="price-f"></small></label>
+          <label class="order-choice" data-size-option="파티"><input type="radio" name="size" value="파티"><b>파티</b><small id="price-party"></small></label>
         </div>
       </section>
 
@@ -260,25 +262,39 @@
   <script>
     (() => {
       const products = {
-        "수퍼 파파스": [28500, 33900],
-        "불닭 까르보 치킨": [29500, 34900],
-        "골든 체다 페퍼": [31500, 36900],
-        "더블 핫 앤 스파이시 멕시칸": [33500, 39900],
-        "존스 페이버릿": [29500, 34900],
-        "아이리쉬 포테이토": [27500, 32900],
-        "올미트": [29500, 34900],
-        "스파이시 치킨 랜치": [29500, 34900],
-        "치킨 바비큐": [27500, 32900]
+        "수퍼 파파스": { L: 28500, F: 33900, sizes: ["레귤러", "L", "F", "파티"] },
+        "불닭 까르보 치킨": { L: 29500, F: 34900, sizes: ["L", "F", "파티"] },
+        "골든 체다 페퍼": { L: 31500, F: 36900, sizes: ["L", "F", "파티"] },
+        "더블 핫 앤 스파이시 멕시칸": { L: 33500, F: 39900, sizes: ["L", "F", "파티"] },
+        "존스 페이버릿": { L: 29500, F: 34900, sizes: ["L", "F", "파티"] },
+        "아이리쉬 포테이토": { L: 27500, F: 32900, sizes: ["레귤러", "L", "F", "파티"] },
+        "올미트": { L: 29500, F: 34900, sizes: ["레귤러", "L", "F", "파티"] },
+        "스파이시 치킨 랜치": { L: 29500, F: 34900, sizes: ["레귤러", "L", "F", "파티"] },
+        "치킨 바비큐": { L: 27500, F: 32900, sizes: ["레귤러", "L", "F", "파티"] },
+        "그린잇 식물성 마가리타": { L: 26500, sizes: ["L"] },
+        "그린잇 식물성 가든스페셜": { L: 29500, sizes: ["L"] }
       };
       const params = new URLSearchParams(location.search);
       const product = params.get("product") || "수퍼 파파스";
-      const price = products[product] || [0, 0];
+      const productInfo = products[product] || { L: 0, F: 0, sizes: ["L", "F"] };
+      const price = { ...productInfo, 레귤러: 19900, 파티: 42500 };
       const name = document.getElementById("order-product-name");
       name.textContent = product;
       document.title = product + " 상세 주문 - 파파존스";
       document.getElementById("summary-name").textContent = product;
-      document.getElementById("price-l").textContent = price[0] ? price[0].toLocaleString("ko-KR")+"원" : "가격 확인";
-      document.getElementById("price-f").textContent = price[1] ? price[1].toLocaleString("ko-KR")+"원" : "가격 확인";
+      const sizeLabels = document.querySelectorAll("[data-size-option]");
+      sizeLabels.forEach(label => {
+        const size = label.dataset.sizeOption;
+        const available = productInfo.sizes.includes(size);
+        label.hidden = !available;
+        const radio = label.querySelector('input[name="size"]');
+        radio.disabled = !available;
+        const priceElement = label.querySelector("small");
+        const amount = price[size];
+        priceElement.textContent = amount ? amount.toLocaleString("ko-KR") + "원" : "가격 확인";
+      });
+      const initialSize = productInfo.sizes.includes("L") ? "L" : productInfo.sizes[0];
+      document.querySelector('input[name="size"][value="' + initialSize + '"]').checked = true;
       let quantity = 1;
       const won = n => n ? n.toLocaleString("ko-KR")+"원" : "가격 확인";
       function update(){
@@ -287,7 +303,8 @@
         const extras = [...document.querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
         const toppingTotal = [...document.querySelectorAll('input[name="topping"]:checked')].reduce((sum, input) => sum + Number(input.dataset.price || 0), 0);
         const extraTotal = [...document.querySelectorAll('input[name="sauce"]:checked, input[name="side"]:checked, input[name="drink"]:checked')].reduce((sum, input) => sum + Number(input.dataset.price || 0), 0);
-        const total = (price[size === "L" ? 0 : 1] + toppingTotal) * quantity + extraTotal;
+        const basePrice = Number(price[size] || 0);
+        const total = (basePrice + toppingTotal) * quantity + extraTotal;
         document.getElementById("qty-value").textContent = quantity;
         document.getElementById("summary-options").textContent = [size,crust,...extras,"수량 "+quantity].join(" · ");
         document.getElementById("summary-price").textContent = won(total);
