@@ -14,8 +14,10 @@
     .half-heading p{color:#777;margin:0}
     .half-preview{display:flex;align-items:center;justify-content:center;gap:18px;background:#fafafa;border:1px solid #eee;border-radius:16px;padding:22px;margin-bottom:22px}
     .half-pizza-preview{display:flex;gap:0;width:220px;height:160px;overflow:hidden;border-radius:50%;background:#fff;border:5px solid #fff;box-shadow:0 2px 12px #0001}
-    .half-pizza-preview img{width:50%;height:100%;object-fit:cover}
-    .half-pizza-preview img:first-child{border-right:1px solid #fff}
+    .half-pizza-preview .pizza-half{position:relative;width:50%;height:100%;overflow:hidden}
+    .half-pizza-preview img{position:absolute;top:0;width:200%;max-width:none;height:100%;object-fit:cover}
+    .half-pizza-preview .pizza-half:first-child img{left:0}
+    .half-pizza-preview .pizza-half:last-child img{right:0}
     .half-preview-copy{text-align:left}
     .half-preview-copy strong{display:block;font-size:17px;margin-bottom:7px}
     .half-preview-copy p{font-size:13px;color:#777;margin:0;line-height:1.6}
@@ -46,7 +48,10 @@
     .half-summary{position:fixed;z-index:150;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;box-shadow:0 -5px 20px #00000012;padding:13px 24px}
     .half-summary-inner{width:min(1100px,100%);margin:auto;display:flex;align-items:center;gap:18px}
     .half-summary-pic{width:76px;height:58px;display:flex;overflow:hidden;border-radius:8px;background:#f7f7f7;flex:none}
-    .half-summary-pic img{width:50%;height:100%;object-fit:cover}
+    .half-summary-pic .pizza-half{position:relative;width:50%;height:100%;overflow:hidden}
+    .half-summary-pic img{position:absolute;top:0;width:200%;max-width:none;height:100%;object-fit:cover}
+    .half-summary-pic .pizza-half:first-child img{left:0}
+    .half-summary-pic .pizza-half:last-child img{right:0}
     .half-summary-info{flex:1;min-width:0}
     .half-summary-info b{display:block;font-size:15px;margin-bottom:4px}
     .half-summary-info small{color:#777}
@@ -125,7 +130,7 @@
   <main class="half-wrap">
     <div class="half-heading"><p class="eyebrow">HALF &amp; HALF</p><h1>하프앤하프</h1><p>두 가지 피자를 한 판에, 원하는 조합으로 즐겨보세요.</p></div>
     <div class="half-preview">
-      <div class="half-pizza-preview"><img id="preview-left" src="./img/수퍼 파파스.png" alt="첫 번째 피자"><img id="preview-right" src="./img/수퍼 파파스.png" alt="두 번째 피자"></div>
+      <div class="half-pizza-preview"><div class="pizza-half"><img id="preview-left" src="./img/수퍼 파파스.png" alt="첫 번째 피자 반쪽"></div><div class="pizza-half"><img id="preview-right" src="./img/수퍼 파파스.png" alt="두 번째 피자 반쪽"></div></div>
       <div class="half-preview-copy"><strong id="preview-title">피자 두 종류를 선택해 주세요.</strong><p>왼쪽과 오른쪽에 들어갈 피자를 각각 선택할 수 있어요.<br>하프앤하프 주문은 기본·제휴 할인만 적용되며 1,000원이 추가됩니다.</p></div>
     </div>
 
@@ -231,7 +236,7 @@
 
   <aside class="half-summary">
     <div class="half-summary-inner">
-      <div class="half-summary-pic"><img id="summary-left" src="./img/수퍼 파파스.png" alt=""><img id="summary-right" src="./img/수퍼 파파스.png" alt=""></div>
+      <div class="half-summary-pic"><div class="pizza-half"><img id="summary-left" src="./img/수퍼 파파스.png" alt=""></div><div class="pizza-half"><img id="summary-right" src="./img/수퍼 파파스.png" alt=""></div></div>
       <div class="half-summary-info"><b id="summary-name">피자 두 종류를 선택해 주세요.</b><small id="summary-options">라지 · 오리지널 · 1판</small></div>
       <div class="half-summary-price"><small>하프앤하프 추가 비용 포함</small><strong>주문 시 확인</strong></div>
       <button class="half-cart-btn" type="button" id="half-cart">장바구니 담기</button>
