@@ -268,7 +268,7 @@
         .store-detail-info strong { display:block; margin-bottom:4px; color:#888; font-size:12px; }
         .store-map { position:relative; height:350px; margin-top:0; overflow:hidden; border:1px solid #e7e7e7; border-radius:10px; background:#f4f6f8; cursor:grab; user-select:none; touch-action:none; }
         .store-map:active { cursor:grabbing; }
-        .store-map .store-map-image { position:absolute; top:50%; left:50%; display:block; width:100%; height:100%; max-width:none; object-fit:cover; pointer-events:none; transform:translate(-50%,-50%) scale(1); transform-origin:center center; -webkit-user-drag:none; }
+        .store-map .store-map-image { position:absolute; top:50%; left:50%; display:block; width:130%; height:130%; max-width:none; object-fit:cover; pointer-events:none; transform:translate(-50%,-50%) scale(1); transform-origin:center center; -webkit-user-drag:none; }
         .store-map .map-reset { position:absolute; right:12px; bottom:12px; z-index:5; display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:1px solid #ddd; border-radius:7px; background:rgba(255,255,255,.96); color:#222; font-size:22px; cursor:pointer; box-shadow:0 2px 7px rgba(0,0,0,.16); }
         .store-map .map-reset:hover { background:#f7f7f7; }
         .store-empty-msg { padding:28px 14px; border:1px dashed #ddd; border-radius:10px; }
@@ -566,9 +566,13 @@
                     if (pinchDistance) scale = Math.max(1,Math.min(3,pinchScale * getDistance(pair[0],pair[1]) / pinchDistance));
                     if (scale === 1) { offsetX = 0; offsetY = 0; }
                     draw();
-                } else if (dragOrigin && scale > 1) {
+                } else if (dragOrigin) {
                     offsetX = dragOrigin.offsetX + event.clientX - dragOrigin.x;
                     offsetY = dragOrigin.offsetY + event.clientY - dragOrigin.y;
+                    const maxX = Math.max(0, (mapEl.clientWidth * (1.3 * scale - 1)) / 2);
+                    const maxY = Math.max(0, (mapEl.clientHeight * (1.3 * scale - 1)) / 2);
+                    offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
+                    offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
                     draw();
                 }
             });
