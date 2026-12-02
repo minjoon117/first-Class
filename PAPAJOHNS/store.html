@@ -466,7 +466,7 @@
                 const image = map.querySelector('img');
                 if (!image) return;
 
-                let scale = 1;
+                let scale = 1.2;
                 let offsetX = 0;
                 let offsetY = 0;
                 let pointerX = 0;
@@ -484,8 +484,8 @@
                 };
 
                 const zoom = (amount) => {
-                    scale = Math.max(1, Math.min(3, scale + amount));
-                    if (scale === 1) {
+                    scale = Math.max(1.2, Math.min(3, scale + amount));
+                    if (scale === 1.2) {
                         offsetX = 0;
                         offsetY = 0;
                     }
@@ -495,7 +495,7 @@
                 map.querySelector('.map-zoom-in').addEventListener('click', () => zoom(0.25));
                 map.querySelector('.map-zoom-out').addEventListener('click', () => zoom(-0.25));
                 map.querySelector('.map-zoom-reset').addEventListener('click', () => {
-                    scale = 1;
+                    scale = 1.2;
                     offsetX = 0;
                     offsetY = 0;
                     applyTransform();
