@@ -6,7 +6,6 @@
     <title>매장찾기 - 파파존스</title>
     <link rel="stylesheet" href="./CSS/main.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
         .store-page {
             max-width: 1100px;
@@ -267,15 +266,11 @@
         .store-detail-info { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; padding:17px 0; }
         .store-detail-info p { margin:0; }
         .store-detail-info strong { display:block; margin-bottom:4px; color:#888; font-size:12px; }
-        .store-map { height:350px; margin-top:0; border:1px solid #e7e7e7; background:#f4f6f8; cursor:default; touch-action:pan-y; }
-        .store-map img { display:none; }
-        .store-map { position:relative; }
-        .store-map.leaflet-map { background:#e8edf0; cursor:grab; }
-        .store-map .map-loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; color:#666; font-size:13px; text-align:center; z-index:400; pointer-events:none; }
-        .store-map .map-reset { position:absolute; right:12px; bottom:12px; z-index:1000; width:38px; height:38px; border:1px solid #ddd; border-radius:7px; background:rgba(255,255,255,.96); color:#222; font-size:22px; cursor:pointer; box-shadow:0 2px 7px rgba(0,0,0,.16); }
+        .store-map { position:relative; height:350px; margin-top:0; overflow:hidden; border:1px solid #e7e7e7; border-radius:10px; background:#f4f6f8; cursor:grab; user-select:none; touch-action:none; }
+        .store-map:active { cursor:grabbing; }
+        .store-map .store-map-image { position:absolute; top:50%; left:50%; display:block; width:100%; height:100%; max-width:none; object-fit:cover; pointer-events:none; transform:translate(-50%,-50%) scale(1); transform-origin:center center; -webkit-user-drag:none; }
+        .store-map .map-reset { position:absolute; right:12px; bottom:12px; z-index:5; display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:1px solid #ddd; border-radius:7px; background:rgba(255,255,255,.96); color:#222; font-size:22px; cursor:pointer; box-shadow:0 2px 7px rgba(0,0,0,.16); }
         .store-map .map-reset:hover { background:#f7f7f7; }
-        .store-map .leaflet-control-attribution { font-size:9px; }
-        .store-map .leaflet-control-zoom { display:none; }
         .store-empty-msg { padding:28px 14px; border:1px dashed #ddd; border-radius:10px; }
         .store-order-btn { margin-top:22px; }
         .store-data-note { margin-top:12px; color:#999; font-size:11px; line-height:1.5; }
@@ -484,13 +479,6 @@
 
 
     <script>
-        // OpenStreetMap 타일과 Leaflet을 사용하므로 별도의 지도 API 키가 필요하지 않습니다.
-        let activeLeafletMap = null;
-        let mapRequestId = 0;
-        let pendingMapRequest = null;
-        let mapLibraryReady = false;
-        const geocodeCache = {};
-
         const stores = [
             { id:'kt', name:'KT위즈파크점', phone:'031-253-8088', address:'경기도 수원시 장안구 경수대로 893 KT위즈파크 5층', sido:'경기', sigungu:'수원시', time:'매일 11:00 ~ 21:30', type:'직접 방문', parking:'주차 불가' },
             { id:'ssg', name:'SSG 랜더스점', phone:'1577-8080', address:'인천광역시 미추홀구 매소홀로 618', sido:'인천', sigungu:'미추홀구', time:'매일 11:00 ~ 22:00', type:'직접 방문', parking:'주차 가능' },
@@ -509,7 +497,7 @@
         function mapMarkup(store) {
             return '<div class="store-detail"><div class="store-detail-head"><div><h3>' + escapeHTML(store.name) + '</h3><p class="store-detail-address">' + escapeHTML(store.address) + '</p></div></div>' +
                 '<div class="store-detail-info"><p><strong>영업시간</strong>' + escapeHTML(store.time) + '</p><p><strong>매장 유형</strong>' + escapeHTML(store.type) + '</p><p><strong>전화번호</strong><a href="tel:' + escapeHTML(store.phone) + '">' + escapeHTML(store.phone) + '</a></p><p><strong>주차 여부</strong>' + escapeHTML(store.parking) + '</p></div>' +
-                '<div class="store-map leaflet-map"><div class="map-loading">지도를 불러오는 중입니다.</div><button type="button" class="map-reset" aria-label="선택한 매장 위치로 되돌리기" title="선택한 매장 위치로 되돌리기">↺</button></div></div>';
+                '<div class="store-map" aria-label="파파존스 매장 지도"><img class="store-map-image" src="./img/지도2.png" alt="파파존스 매장 지도" draggable="false"><button type="button" class="map-reset" aria-label="지도 원래 위치로 되돌리기" title="지도 원래 위치로 되돌리기">↺</button></div></div>';
         }
 
         function renderList(targetId, items, countId, detailId) {
@@ -534,77 +522,74 @@
             });
         }
 
-        async function geocodeStore(address) {
-            if (geocodeCache[address]) return geocodeCache[address];
-            const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent(address);
-            const response = await fetch(url, { headers:{ 'Accept':'application/json' } });
-            if (!response.ok) throw new Error('지도 위치 검색에 실패했습니다.');
-            const results = await response.json();
-            if (!results.length) throw new Error('매장 주소의 지도 위치를 찾지 못했습니다.');
-            const point = [Number(results[0].lat), Number(results[0].lon)];
-            geocodeCache[address] = point;
-            return point;
-        }
-
-        async function showStoreOnMap(store, detail) {
+        // 지도2 이미지를 마우스와 터치로 이동하고 확대할 수 있게 합니다.
+        function showStoreOnMap(store, detail) {
             const mapEl = detail.querySelector('.store-map');
             if (!mapEl) return;
-            if (!mapLibraryReady || !window.L) {
-                pendingMapRequest = { store, detail };
-                return;
-            }
-            const requestId = ++mapRequestId;
-
-            if (activeLeafletMap) {
-                activeLeafletMap.remove();
-                activeLeafletMap = null;
-            }
-            const loading = mapEl.querySelector('.map-loading');
+            const image = mapEl.querySelector('.store-map-image');
             const resetButton = mapEl.querySelector('.map-reset');
+            if (!image || !resetButton) return;
 
-            try {
-                const position = await geocodeStore(store.address);
-                if (requestId !== mapRequestId || !mapEl.isConnected || !detail.contains(mapEl)) return;
+            let scale = 1;
+            let offsetX = 0;
+            let offsetY = 0;
+            let pointers = new Map();
+            let dragOrigin = null;
+            let pinchDistance = 0;
+            let pinchScale = 1;
 
-                if (loading) loading.remove();
-                const map = L.map(mapEl, {
-                    zoomControl:false,
-                    scrollWheelZoom:true,
-                    touchZoom:true,
-                    doubleClickZoom:true,
-                    dragging:true
-                }).setView(position, 16);
+            const draw = () => {
+                image.style.transform = 'translate(calc(-50% + ' + offsetX + 'px), calc(-50% + ' + offsetY + 'px)) scale(' + scale + ')';
+            };
+            const reset = () => { scale = 1; offsetX = 0; offsetY = 0; draw(); };
+            const getDistance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom:19,
-                    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-                }).addTo(map);
-
-                L.marker(position).addTo(map).bindPopup(escapeHTML(store.name)).openPopup();
-                activeLeafletMap = map;
-                resetButton.onclick = () => map.setView(position, 16, { animate:true });
-                setTimeout(() => map.invalidateSize(), 100);
-            } catch (error) {
-                if (loading) loading.textContent = '지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
-                console.error(error);
-            }
-        }
-
-        function loadMapLibrary() {
-            const script = document.createElement('script');
-            script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-            script.onload = () => {
-                mapLibraryReady = true;
-                if (pendingMapRequest) {
-                    const request = pendingMapRequest;
-                    pendingMapRequest = null;
-                    showStoreOnMap(request.store, request.detail);
+            resetButton.addEventListener('click', event => { event.stopPropagation(); reset(); });
+            mapEl.addEventListener('pointerdown', event => {
+                if (event.target === resetButton) return;
+                pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+                if (pointers.size === 1) {
+                    dragOrigin = {x:event.clientX,y:event.clientY,offsetX,offsetY};
+                    mapEl.setPointerCapture(event.pointerId);
+                } else if (pointers.size === 2) {
+                    const pair = [...pointers.values()];
+                    pinchDistance = getDistance(pair[0],pair[1]);
+                    pinchScale = scale;
+                    dragOrigin = null;
+                }
+            });
+            mapEl.addEventListener('pointermove', event => {
+                if (!pointers.has(event.pointerId)) return;
+                pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+                if (pointers.size === 2) {
+                    const pair = [...pointers.values()];
+                    if (pinchDistance) scale = Math.max(1,Math.min(3,pinchScale * getDistance(pair[0],pair[1]) / pinchDistance));
+                    if (scale === 1) { offsetX = 0; offsetY = 0; }
+                    draw();
+                } else if (dragOrigin && scale > 1) {
+                    offsetX = dragOrigin.offsetX + event.clientX - dragOrigin.x;
+                    offsetY = dragOrigin.offsetY + event.clientY - dragOrigin.y;
+                    draw();
+                }
+            });
+            const finishPointer = event => {
+                pointers.delete(event.pointerId);
+                if (pointers.size === 0) { dragOrigin = null; pinchDistance = 0; }
+                else if (pointers.size === 1) {
+                    const point = [...pointers.values()][0];
+                    dragOrigin = {x:point.x,y:point.y,offsetX,offsetY};
+                    pinchDistance = 0;
                 }
             };
-            script.onerror = () => document.querySelectorAll('.map-loading').forEach(el => {
-                el.textContent = '지도 라이브러리를 불러오지 못했습니다.';
-            });
-            document.head.appendChild(script);
+            mapEl.addEventListener('pointerup',finishPointer);
+            mapEl.addEventListener('pointercancel',finishPointer);
+            mapEl.addEventListener('wheel',event => {
+                event.preventDefault();
+                scale = Math.max(1,Math.min(3,scale + (event.deltaY < 0 ? .15 : -.15)));
+                if (scale === 1) { offsetX = 0; offsetY = 0; }
+                draw();
+            },{passive:false});
+            draw();
         }
 
         tabs.forEach(tab => tab.addEventListener('click', () => {
@@ -613,7 +598,7 @@
             tab.classList.add('active');
             tab.setAttribute('aria-selected','true');
             document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
-            if (activeLeafletMap) setTimeout(() => activeLeafletMap && activeLeafletMap.invalidateSize(), 100);
+            // 탭 전환 시 지도 이미지는 현재 배율과 위치를 유지합니다.
         }));
 
         function updateRegionList() {
@@ -650,7 +635,6 @@
         });
 
         renderList('regionStoreList', stores, 'regionCount', 'regionDetail');
-        loadMapLibrary();
     </script>
 
 </body>
