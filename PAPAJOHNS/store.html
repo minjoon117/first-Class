@@ -486,6 +486,9 @@
     <script>
         // OpenStreetMap 타일과 Leaflet을 사용하므로 별도의 지도 API 키가 필요하지 않습니다.
         let activeLeafletMap = null;
+        let mapRequestId = 0;
+        let pendingMapRequest = null;
+        let mapLibraryReady = false;
         const geocodeCache = {};
 
         const stores = [
@@ -545,7 +548,12 @@
 
         async function showStoreOnMap(store, detail) {
             const mapEl = detail.querySelector('.store-map');
-            if (!mapEl || !window.L) return;
+            if (!mapEl) return;
+            if (!mapLibraryReady || !window.L) {
+                pendingMapRequest = { store, detail };
+                return;
+            }
+            const requestId = ++mapRequestId;
 
             if (activeLeafletMap) {
                 activeLeafletMap.remove();
@@ -556,7 +564,7 @@
 
             try {
                 const position = await geocodeStore(store.address);
-                if (!mapEl.isConnected || !detail.contains(mapEl)) return;
+                if (requestId !== mapRequestId || !mapEl.isConnected || !detail.contains(mapEl)) return;
 
                 if (loading) loading.remove();
                 const map = L.map(mapEl, {
@@ -585,6 +593,14 @@
         function loadMapLibrary() {
             const script = document.createElement('script');
             script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            script.onload = () => {
+                mapLibraryReady = true;
+                if (pendingMapRequest) {
+                    const request = pendingMapRequest;
+                    pendingMapRequest = null;
+                    showStoreOnMap(request.store, request.detail);
+                }
+            };
             script.onerror = () => document.querySelectorAll('.map-loading').forEach(el => {
                 el.textContent = '지도 라이브러리를 불러오지 못했습니다.';
             });
