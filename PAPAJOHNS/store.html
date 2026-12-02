@@ -288,22 +288,23 @@
             right:12px;
             bottom:12px;
             z-index:5;
-            gap:6px;
         }
         .store-map-controls button {
+            display:flex;
+            align-items:center;
+            justify-content:center;
             width:36px;
             height:36px;
             border:1px solid #ddd;
             border-radius:7px;
             background:rgba(255,255,255,.96);
             color:#222;
-            font-size:20px;
+            font-size:21px;
             line-height:1;
             cursor:pointer;
             box-shadow:0 2px 7px rgba(0,0,0,.12);
         }
         .store-map-controls button:hover { background:#f7f7f7; }
-        .store-map-controls .map-reset { font-size:17px; }
         .store-map-status {
             position:absolute;
             left:12px;
@@ -507,7 +508,7 @@
         function mapMarkup(store) {
             return '<div class="store-detail"><div class="store-detail-head"><div><h3>' + escapeHTML(store.name) + '</h3><p class="store-detail-address">' + escapeHTML(store.address) + '</p></div></div>' +
                 '<div class="store-detail-info"><p><strong>영업시간</strong>' + escapeHTML(store.time) + '</p><p><strong>매장 유형</strong>' + escapeHTML(store.type) + '</p><p><strong>전화번호</strong><a href="tel:' + escapeHTML(store.phone) + '">' + escapeHTML(store.phone) + '</a></p><p><strong>주차 여부</strong>' + escapeHTML(store.parking) + '</p></div>' +
-                '<div class="store-map" id="naverMap"><div class="store-map-placeholder"><strong>네이버 지도 연결 준비 중</strong><p>지도 API 인증 키를 등록하면 이 영역에 실제 지도가 표시됩니다.<br>매장을 선택하면 해당 주소를 기준으로 위치를 표시하도록 구성되어 있습니다.</p><a href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도에서 주소 확인하기</a></div><span class="store-map-status">선택한 매장 위치 기준</span><div class="store-map-controls"><button type="button" class="map-zoom-in" aria-label="지도 확대">+</button><button type="button" class="map-zoom-out" aria-label="지도 축소">−</button><button type="button" class="map-reset" aria-label="지도 원래 위치로">↺</button></div></div></div>';
+                '<div class="store-map" id="naverMap"><div class="store-map-placeholder"><strong>네이버 지도 연결 준비 중</strong><p>지도 API 인증 키를 등록하면 이 영역에 실제 지도가 표시됩니다.<br>매장을 선택하면 해당 주소를 기준으로 위치를 표시하도록 구성되어 있습니다.</p><a href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도에서 주소 확인하기</a></div><span class="store-map-status">선택한 매장 위치 기준</span><div class="store-map-controls"><button type="button" class="map-reset" aria-label="선택한 매장 위치로 되돌리기" title="선택한 매장 위치로 되돌리기">↺</button></div></div></div>';
         }
 
         function renderList(targetId, items, countId, detailId) {
@@ -544,7 +545,7 @@
             // 상세 화면이 새로 그려질 때마다 현재 지도 요소에 새 인스턴스를 연결합니다.
             naverMarker = null;
             const initialZoom = 15;
-            naverMap = new naver.maps.Map(mapEl, {
+            const mapInstance = new naver.maps.Map(mapEl, {
                 center:new naver.maps.LatLng(37.5665,126.9780),
                 zoom:initialZoom,
                 minZoom:7,
@@ -552,8 +553,11 @@
                 zoomControl:false,
                 scaleControl:false
             });
+            naverMap = mapInstance;
 
             naver.maps.Service.geocode({ query:store.address }, function(status, response) {
+                // 다른 매장을 선택해 새 지도가 만들어졌다면 이전 주소 검색 결과는 무시합니다.
+                if (!mapEl.isConnected || naverMap !== mapInstance) return;
                 if (status !== naver.maps.Service.Status.OK || !response.v2.addresses.length) {
                     const placeholder = mapEl.querySelector('.store-map-placeholder');
                     if (placeholder) {
@@ -564,19 +568,15 @@
                 }
                 const point = response.v2.addresses[0];
                 const selectedPosition = new naver.maps.LatLng(Number(point.y), Number(point.x));
-                naverMap.setCenter(selectedPosition);
-                naverMap.setZoom(initialZoom);
-                naverMarker = new naver.maps.Marker({ position:selectedPosition, map:naverMap, title:store.name });
+                mapInstance.setCenter(selectedPosition);
+                mapInstance.setZoom(initialZoom);
+                naverMarker = new naver.maps.Marker({ position:selectedPosition, map:mapInstance, title:store.name });
                 mapEl.classList.add('naver-ready');
 
-                const zoomIn = mapEl.querySelector('.map-zoom-in');
-                const zoomOut = mapEl.querySelector('.map-zoom-out');
                 const reset = mapEl.querySelector('.map-reset');
-                if (zoomIn) zoomIn.onclick = () => naverMap.setZoom(Math.min(20, naverMap.getZoom() + 1), true);
-                if (zoomOut) zoomOut.onclick = () => naverMap.setZoom(Math.max(7, naverMap.getZoom() - 1), true);
                 if (reset) reset.onclick = () => {
-                    naverMap.setCenter(selectedPosition);
-                    naverMap.setZoom(initialZoom, true);
+                    mapInstance.setCenter(selectedPosition);
+                    mapInstance.setZoom(initialZoom, true);
                 };
             });
         }
