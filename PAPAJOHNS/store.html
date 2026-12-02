@@ -122,38 +122,65 @@
             margin-bottom: 8px;
             line-height: 1.5;
         }
-      .store-map {
-    margin-top: 16px;
-    border-radius: 10px;
-    overflow: hidden;
-    height: 240px;
-    position: relative;
-    cursor: grab;
-    user-select: none;
-    background: #f0f0f0;
-}
-
-.store-map:active {
-    cursor: grabbing;
-}
-
-.store-map img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100%;
-    height: auto;
-    max-width: none;
-    transform: translate(-50%, -50%) scale(1);
-    transform-origin: center center;
-    pointer-events: none;
-    transition: none;
-}
+        .store-map {
+            position: relative;
+            height: 240px;
+            margin-top: 16px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f0f0f0;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+        .store-map.is-dragging { cursor: grabbing; }
         .store-map img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
+            position: absolute;
+            top: 50%;
+            left: 50%;
             display: block;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            pointer-events: none;
+            transform: translate(-50%, -50%) translate(0px, 0px) scale(1);
+            transform-origin: center center;
+            transition: none;
+            -webkit-user-drag: none;
+        }
+        .store-map-controls {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            z-index: 2;
+            display: flex;
+            gap: 6px;
+        }
+        .store-map-controls button {
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(0,0,0,.12);
+            border-radius: 7px;
+            background: rgba(255,255,255,.95);
+            color: #222;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,.12);
+        }
+        .store-map-controls button:hover { background: #fff; }
+        .store-map-hint {
+            position: absolute;
+            left: 12px;
+            bottom: 16px;
+            z-index: 1;
+            padding: 5px 9px;
+            border-radius: 5px;
+            background: rgba(255,255,255,.88);
+            color: #555;
+            font-size: 11px;
+            pointer-events: none;
         }
 
         .store-search-row {
@@ -334,8 +361,14 @@
                         <p><strong>영업시간</strong> 매일 11:00 ~ 21:30</p>
                         <p><strong>매장타입</strong> 직접 방문</p>
                         <p><strong>주차여부</strong> 주차 불가</p>
-                       <div class="store-map">
-                           <img src="./img/지도2.png" alt="매장 지도">
+                       <div class="store-map" aria-label="매장 지도. 드래그하여 이동하고 휠 또는 버튼으로 확대·축소할 수 있습니다.">
+                           <img src="./img/지도2.png" alt="매장 지도" draggable="false">
+                           <span class="store-map-hint">드래그하여 이동 · 휠로 확대/축소</span>
+                           <div class="store-map-controls">
+                               <button type="button" class="map-zoom-in" aria-label="지도 확대">+</button>
+                               <button type="button" class="map-zoom-out" aria-label="지도 축소">−</button>
+                               <button type="button" class="map-zoom-reset" aria-label="지도 초기화">↺</button>
+                           </div>
                        </div>
                     </div>
                 </div>
@@ -415,17 +448,103 @@
             <p><strong>영업시간</strong> ${data.time}</p>
             <p><strong>매장타입</strong> ${data.type}</p>
             <p><strong>주차여부</strong> ${data.parking}</p>
-            <div class="store-map">
-                <img src="./img/지도2.png" alt="매장 지도">
+            <div class="store-map" aria-label="매장 지도. 드래그하여 이동하고 휠 또는 버튼으로 확대·축소할 수 있습니다.">
+                <img src="./img/지도2.png" alt="매장 지도" draggable="false">
+                <span class="store-map-hint">드래그하여 이동 · 휠로 확대/축소</span>
+                <div class="store-map-controls">
+                    <button type="button" class="map-zoom-in" aria-label="지도 확대">+</button>
+                    <button type="button" class="map-zoom-out" aria-label="지도 축소">−</button>
+                    <button type="button" class="map-zoom-reset" aria-label="지도 초기화">↺</button>
+                </div>
             </div>
         </div>
     `;
 }
+        // 지도 드래그 및 확대/축소
+        function initInteractiveMaps() {
+            document.querySelectorAll('.store-map:not([data-map-ready])').forEach(map => {
+                const image = map.querySelector('img');
+                if (!image) return;
+
+                let scale = 1;
+                let offsetX = 0;
+                let offsetY = 0;
+                let pointerX = 0;
+                let pointerY = 0;
+                let startX = 0;
+                let startY = 0;
+                let dragging = false;
+
+                const applyTransform = () => {
+                    const maxX = map.clientWidth * (scale - 1) / 2;
+                    const maxY = map.clientHeight * (scale - 1) / 2;
+                    offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
+                    offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
+                    image.style.transform = `translate(-50%, -50%) translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+                };
+
+                const zoom = (amount) => {
+                    scale = Math.max(1, Math.min(3, scale + amount));
+                    if (scale === 1) {
+                        offsetX = 0;
+                        offsetY = 0;
+                    }
+                    applyTransform();
+                };
+
+                map.querySelector('.map-zoom-in').addEventListener('click', () => zoom(0.25));
+                map.querySelector('.map-zoom-out').addEventListener('click', () => zoom(-0.25));
+                map.querySelector('.map-zoom-reset').addEventListener('click', () => {
+                    scale = 1;
+                    offsetX = 0;
+                    offsetY = 0;
+                    applyTransform();
+                });
+
+                map.addEventListener('wheel', event => {
+                    event.preventDefault();
+                    zoom(event.deltaY < 0 ? 0.2 : -0.2);
+                }, { passive: false });
+
+                map.addEventListener('pointerdown', event => {
+                    if (event.target.closest('.store-map-controls')) return;
+                    dragging = true;
+                    pointerX = event.clientX;
+                    pointerY = event.clientY;
+                    startX = offsetX;
+                    startY = offsetY;
+                    map.classList.add('is-dragging');
+                    map.setPointerCapture(event.pointerId);
+                });
+
+                map.addEventListener('pointermove', event => {
+                    if (!dragging) return;
+                    offsetX = startX + event.clientX - pointerX;
+                    offsetY = startY + event.clientY - pointerY;
+                    applyTransform();
+                });
+
+                const stopDragging = () => {
+                    dragging = false;
+                    map.classList.remove('is-dragging');
+                };
+                map.addEventListener('pointerup', stopDragging);
+                map.addEventListener('pointercancel', stopDragging);
+                map.addEventListener('lostpointercapture', stopDragging);
+
+                map.dataset.mapReady = 'true';
+                applyTransform();
+            });
+        }
+
+        initInteractiveMaps();
+
         document.querySelectorAll('#storeList input[name="store"]').forEach(radio => {
             radio.addEventListener('change', function() {
                 document.querySelectorAll('#storeList .store-item').forEach(item => item.classList.remove('active'));
                 this.closest('.store-item').classList.add('active');
                 document.getElementById('storeDetail').innerHTML = renderDetail(stores[this.value]);
+                initInteractiveMaps();
                 document.getElementById('orderBtn').disabled = false;
             });
         });
@@ -479,6 +598,7 @@
                     this.closest('.store-item').classList.add('active');
                     detailEl.className = 'store-right';
                     detailEl.innerHTML = renderDetail(stores[this.value]);
+                    initInteractiveMaps();
                     orderBtn.disabled = false;
                 });
             });
