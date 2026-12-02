@@ -233,6 +233,72 @@
         @media (max-width: 768px) {
             .store-layout { grid-template-columns: 1fr; }
         }
+
+        /* 매장찾기 리뉴얼 */
+        .store-page { max-width: 1240px; margin: 42px auto 90px; }
+        .store-heading { margin-bottom: 28px; }
+        .store-heading h1 { margin: 0 0 10px; font-size: 30px; color:#222; }
+        .store-heading p { margin:0; color:#777; font-size:14px; }
+        .store-tabs { justify-content:flex-start; gap:8px; margin:26px 0 22px; border-bottom:1px solid #e8e8e8; }
+        .store-tab { background:transparent; border-radius:0 !important; padding:14px 22px; color:#777; border-bottom:3px solid transparent; }
+        .store-tab.active { background:transparent; color:var(--color-brand-red); border-bottom-color:var(--color-brand-red); }
+        .store-layout { grid-template-columns:minmax(330px, .88fr) minmax(0,1.12fr); gap:20px; min-height:570px; }
+        .store-left { min-width:0; gap:14px; }
+        .store-search-tools { padding:18px; border:1px solid #e9e9e9; border-radius:12px; background:#fff; }
+        .store-search-tools h2 { margin:0 0 14px; font-size:17px; }
+        .store-selects { gap:8px; }
+        .store-selects select { min-width:0; padding:12px 10px; }
+        .store-search-row { margin:0; }
+        .store-search-row input { min-width:0; }
+        .store-count { padding:0 2px; color:#555; font-size:13px; }
+        .store-count strong { color:#222; }
+        .store-list { max-height:490px; border-radius:12px; }
+        .store-item { align-items:flex-start; padding:17px 15px; }
+        .store-item-info { min-width:0; }
+        .store-item-info strong { margin-bottom:7px; color:#222; }
+        .store-item-info strong a { display:inline-block; margin-left:6px; font-size:12px; font-weight:500; }
+        .store-item-info p { overflow-wrap:anywhere; }
+        .store-right { min-width:0; padding:0; overflow:hidden; border-radius:12px; background:#fff; }
+        .store-detail { padding:22px; }
+        .store-detail-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; padding-bottom:16px; border-bottom:1px solid #eee; }
+        .store-detail h3 { margin:0 0 8px; font-size:20px; }
+        .store-detail-address { color:#777 !important; }
+        .store-detail-info { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; padding:17px 0; }
+        .store-detail-info p { margin:0; }
+        .store-detail-info strong { display:block; margin-bottom:4px; color:#888; font-size:12px; }
+        .store-map { height:350px; margin-top:0; border:1px solid #e7e7e7; background:#f4f6f8; cursor:default; touch-action:pan-y; }
+        .store-map img { display:none; }
+        .store-map-placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px; color:#777; text-align:center; }
+        .store-map-placeholder strong { color:#333; font-size:16px; }
+        .store-map-placeholder p { margin:0; font-size:13px; line-height:1.6; }
+        .store-map-placeholder a { color:#1683d8; font-size:13px; text-decoration:underline; }
+        .store-map .store-map-hint, .store-map-controls { display:none; }
+        .store-map.naver-ready { cursor:grab; }
+        .store-map.naver-ready .store-map-placeholder { display:none; }
+        .store-map-error { color:#b33; }
+        .store-empty-msg { padding:28px 14px; border:1px dashed #ddd; border-radius:10px; }
+        .store-order-btn { margin-top:22px; }
+        .store-data-note { margin-top:12px; color:#999; font-size:11px; line-height:1.5; }
+        .store-nearby-message { padding:18px; border:1px solid #eee; border-radius:10px; color:#666; font-size:13px; line-height:1.6; }
+        @media (max-width:900px) {
+            .store-layout { grid-template-columns:1fr; }
+            .store-list { max-height:320px; }
+            .store-map { height:320px; }
+        }
+        @media (max-width:600px) {
+            .store-page { margin:28px auto 60px; padding:0 4%; }
+            .store-heading h1 { font-size:25px; }
+            .store-tabs { gap:0; overflow-x:auto; }
+            .store-tab { flex:1; white-space:nowrap; padding:13px 10px; font-size:13px; }
+            .store-search-tools { padding:14px; }
+            .store-selects { flex-direction:column; }
+            .store-detail { padding:16px; }
+            .store-detail h3 { font-size:18px; }
+            .store-detail-info { grid-template-columns:1fr 1fr; }
+            .store-map { height:270px; }
+            .store-order-btn { width:100%; }
+        }
+
     </style>
 </head>
 <body>
@@ -299,100 +365,76 @@
     <button class="mobile-menu" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
 </header>
 
+
     <main class="store-page">
-        <div class="store-tabs">
-            <button class="store-tab active" data-tab="region">지역으로 검색</button>
-            <button class="store-tab" data-tab="name">매장명으로 검색</button>
+        <div class="store-heading">
+            <h1>매장 찾기</h1>
+            <p>가까운 파파존스 매장을 검색하고 매장 정보를 확인해 보세요.</p>
         </div>
 
-        <!-- 지역으로 검색 -->
-        <div class="store-panel active" id="panel-region">
-            <div class="store-layout">
-                <div class="store-left">
-                    <div class="store-selects">
-                        <select>
-                            <option value="">시/도 선택</option>
-                            <option value="경기">경기도</option>
-                            <option value="서울">서울특별시</option>
-                            <option value="인천">인천광역시</option>
-                            <option value="강원">강원도</option>
-                        </select>
-                        <select>
-                            <option value="">구/군 선택</option>
-                            <option value="수원">수원시</option>
-                            <option value="강동">강동구</option>
-                            <option value="남구">남구</option>
-                        </select>
-                    </div>
-                    <div class="store-list" id="storeList">
-                        <label class="store-item active">
-                            <input type="radio" name="store" value="kt" checked>
-                            <div class="store-item-info">
-                                <strong>KT위즈파크점 <a href="tel:031-253-8088">031-253-8088</a></strong>
-                                <p>경기도 수원시 장안구 경수대로 893 KT위즈파크, 5층</p>
-                            </div>
-                        </label>
-                        <label class="store-item">
-                            <input type="radio" name="store" value="ssg">
-                            <div class="store-item-info">
-                                <strong>SSG 랜더스점 <a href="tel:1577-8080">1577-8080</a></strong>
-                                <p>인천광역시 남구 매소홀로 618 (문학동)</p>
-                            </div>
-                        </label>
-                        <label class="store-item">
-                            <input type="radio" name="store" value="gangdong">
-                            <div class="store-item-info">
-                                <strong>강동구청점 <a href="tel:02-471-4677">02-471-4677</a></strong>
-                                <p>서울특별시 강동구 성내로 90</p>
-                            </div>
-                        </label>
-                        <label class="store-item">
-                            <input type="radio" name="store" value="gangneung">
-                            <div class="store-item-info">
-                                <strong>강릉점 <a href="tel:033-645-5445">033-645-5445</a></strong>
-                                <p>강원도 강릉시 솔올로 25 1층</p>
-                            </div>
-                        </label>
-                    </div>
-                </div>
-                <div class="store-right" id="storeDetail">
-                    <div class="store-detail">
-                        <h3>📍 파파존스 KT위즈파크점</h3>
-                        <p><strong>영업시간</strong> 매일 11:00 ~ 21:30</p>
-                        <p><strong>매장타입</strong> 직접 방문</p>
-                        <p><strong>주차여부</strong> 주차 불가</p>
-                       <div class="store-map" aria-label="매장 지도. 드래그하여 이동하고 휠 또는 버튼으로 확대·축소할 수 있습니다.">
-                           <img src="./img/지도2.png" alt="매장 지도" draggable="false">
-                           <span class="store-map-hint">드래그하여 이동 · 휠로 확대/축소</span>
-                           <div class="store-map-controls">
-                               <button type="button" class="map-zoom-in" aria-label="지도 확대">+</button>
-                               <button type="button" class="map-zoom-out" aria-label="지도 축소">−</button>
-                               <button type="button" class="map-zoom-reset" aria-label="지도 초기화">↺</button>
-                           </div>
-                       </div>
-                    </div>
-                </div>
-            </div>
-            <button class="store-order-btn" id="orderBtn">포장 주문하기</button>
+        <div class="store-tabs" role="tablist" aria-label="매장 검색 방식">
+            <button class="store-tab active" type="button" data-tab="nearby" role="tab" aria-selected="true">내 주변</button>
+            <button class="store-tab" type="button" data-tab="region" role="tab" aria-selected="false">지역으로 검색</button>
+            <button class="store-tab" type="button" data-tab="name" role="tab" aria-selected="false">매장명으로 검색</button>
         </div>
 
-        <!-- 매장명으로 검색 -->
-        <div class="store-panel" id="panel-name">
+        <section class="store-panel active" id="panel-nearby">
             <div class="store-layout">
                 <div class="store-left">
-                    <div class="store-search-row">
-                        <input type="text" id="storeNameInput" placeholder="매장명을 입력해 주세요.">
-                        <button type="button" id="nameSearchBtn">검색</button>
+                    <div class="store-search-tools">
+                        <h2>내 주변 매장</h2>
+                        <div class="store-nearby-message" id="nearbyMessage">현재 위치를 확인하려면 아래 버튼을 눌러 주세요. 실제 주변 매장 검색은 지도 인증 및 매장 위치 데이터 연결 후 활성화됩니다.</div>
+                        <button type="button" class="store-order-btn" id="nearbyLocationBtn" style="width:100%;margin-top:14px;">현재 위치 확인</button>
                     </div>
-                    <div class="store-empty-msg" id="nameListMsg">매장명을 입력하여 검색해 주세요.</div>
-                    <div class="store-list" id="nameStoreList" style="display:none;"></div>
+                    <div class="store-count">검색 결과 <strong id="nearbyCount">0</strong>개</div>
+                    <div class="store-list" id="nearbyStoreList"><div class="store-empty-msg">지도 연동 후 주변 매장을 표시합니다.</div></div>
                 </div>
-                <div class="store-right empty" id="nameDetail">
-                    매장을 선택해 주세요.
-                </div>
+                <div class="store-right empty" id="nearbyDetail">매장을 선택하면 상세 정보와 위치가 표시됩니다.</div>
             </div>
-            <button class="store-order-btn" id="orderBtnName" disabled>포장 주문하기</button>
-        </div>
+        </section>
+
+        <section class="store-panel" id="panel-region">
+            <div class="store-layout">
+                <div class="store-left">
+                    <div class="store-search-tools">
+                        <h2>지역 선택</h2>
+                        <div class="store-selects">
+                            <select id="storeSido" aria-label="시도 선택">
+                                <option value="">시/도 전체</option>
+                                <option value="서울">서울특별시</option>
+                                <option value="경기">경기도</option>
+                                <option value="인천">인천광역시</option>
+                                <option value="강원">강원도</option>
+                            </select>
+                            <select id="storeSigungu" aria-label="시군구 선택">
+                                <option value="">시/군/구 전체</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="store-count">검색 결과 <strong id="regionCount">4</strong>개</div>
+                    <div class="store-list" id="regionStoreList"></div>
+                </div>
+                <div class="store-right empty" id="regionDetail">매장을 선택하면 상세 정보와 위치가 표시됩니다.</div>
+            </div>
+        </section>
+
+        <section class="store-panel" id="panel-name">
+            <div class="store-layout">
+                <div class="store-left">
+                    <div class="store-search-tools">
+                        <h2>매장명 검색</h2>
+                        <div class="store-search-row">
+                            <input type="search" id="storeNameInput" placeholder="매장명을 입력해 주세요." aria-label="매장명">
+                            <button type="button" id="nameSearchBtn">검색</button>
+                        </div>
+                    </div>
+                    <div class="store-count">검색 결과 <strong id="nameCount">0</strong>개</div>
+                    <div class="store-list" id="nameStoreList"><div class="store-empty-msg">매장명을 입력하여 검색해 주세요.</div></div>
+                </div>
+                <div class="store-right empty" id="nameDetail">매장을 선택하면 상세 정보와 위치가 표시됩니다.</div>
+            </div>
+        </section>
+        <p class="store-data-note">※ 현재 표시되는 매장 정보는 화면 기능 확인을 위한 예시 데이터입니다. 실제 매장 목록·연락처·주소·운영 정보로 교체해야 합니다.</p>
     </main>
 
     <footer class="site-footer">
@@ -402,213 +444,137 @@
         </div>
     </footer>
 
+
     <script>
-        const tabs = document.querySelectorAll('.store-tab');
-        const panels = document.querySelectorAll('.store-panel');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                panels.forEach(p => p.classList.remove('active'));
-                tab.classList.add('active');
-                document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
-            });
-        });
+        // 네이버 지도 Client ID를 발급받으면 아래 값에 입력합니다.
+        const NAVER_MAP_CLIENT_ID = 'YOUR_CLIENT_ID';
 
-        const stores = {
-            kt: {
-                name: '파파존스 KT위즈파크점',
-                time: '매일 11:00 ~ 21:30',
-                type: '직접 방문',
-                parking: '주차 불가'
-            },
-            ssg: {
-                name: '파파존스 SSG 랜더스점',
-                time: '매일 11:00 ~ 22:00',
-                type: '직접 방문',
-                parking: '주차 가능'
-            },
-            gangdong: {
-                name: '파파존스 강동구청점',
-                time: '매일 11:00 ~ 22:00',
-                type: '직접 방문',
-                parking: '주차 가능'
-            },
-            gangneung: {
-                name: '파파존스 강릉점',
-                time: '매일 11:00 ~ 21:30',
-                type: '직접 방문',
-                parking: '주차 가능'
+        const stores = [
+            { id:'kt', name:'KT위즈파크점', phone:'031-253-8088', address:'경기도 수원시 장안구 경수대로 893 KT위즈파크 5층', sido:'경기', sigungu:'수원시', time:'매일 11:00 ~ 21:30', type:'직접 방문', parking:'주차 불가' },
+            { id:'ssg', name:'SSG 랜더스점', phone:'1577-8080', address:'인천광역시 미추홀구 매소홀로 618', sido:'인천', sigungu:'미추홀구', time:'매일 11:00 ~ 22:00', type:'직접 방문', parking:'주차 가능' },
+            { id:'gangdong', name:'강동구청점', phone:'02-471-4677', address:'서울특별시 강동구 성내로 90', sido:'서울', sigungu:'강동구', time:'매일 11:00 ~ 22:00', type:'직접 방문', parking:'주차 가능' },
+            { id:'gangneung', name:'강릉점', phone:'033-645-5445', address:'강원도 강릉시 솔올로 25 1층', sido:'강원', sigungu:'강릉시', time:'매일 11:00 ~ 21:30', type:'직접 방문', parking:'주차 가능' }
+        ];
+
+        const tabs = [...document.querySelectorAll('.store-tab')];
+        const panels = [...document.querySelectorAll('.store-panel')];
+        let selectedStoreId = null;
+        let naverMap = null;
+        let naverMarker = null;
+        let naverReady = false;
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        }
+
+        function mapMarkup(store) {
+            return '<div class="store-detail"><div class="store-detail-head"><div><h3>' + escapeHTML(store.name) + '</h3><p class="store-detail-address">' + escapeHTML(store.address) + '</p></div></div>' +
+                '<div class="store-detail-info"><p><strong>영업시간</strong>' + escapeHTML(store.time) + '</p><p><strong>매장 유형</strong>' + escapeHTML(store.type) + '</p><p><strong>전화번호</strong><a href="tel:' + escapeHTML(store.phone) + '">' + escapeHTML(store.phone) + '</a></p><p><strong>주차 여부</strong>' + escapeHTML(store.parking) + '</p></div>' +
+                '<div class="store-map" id="naverMap"><div class="store-map-placeholder"><strong>네이버 지도 연결 준비 중</strong><p>지도 API 인증 키를 등록하면 이 영역에 실제 지도가 표시됩니다.<br>매장을 선택하면 해당 주소를 기준으로 위치를 표시하도록 구성되어 있습니다.</p><a href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도에서 주소 확인하기</a></div></div></div>';
+        }
+
+        function renderList(targetId, items, countId, detailId) {
+            const list = document.getElementById(targetId);
+            document.getElementById(countId).textContent = items.length;
+            if (!items.length) {
+                list.innerHTML = '<div class="store-empty-msg">검색 결과가 없습니다.</div>';
+                return;
             }
-        };
-
-      function renderDetail(data) {
-    return `
-        <div class="store-detail">
-            <h3>📍 ${data.name}</h3>
-            <p><strong>영업시간</strong> ${data.time}</p>
-            <p><strong>매장타입</strong> ${data.type}</p>
-            <p><strong>주차여부</strong> ${data.parking}</p>
-            <div class="store-map" aria-label="매장 지도. 드래그하여 이동하고 휠 또는 버튼으로 확대·축소할 수 있습니다.">
-                <img src="./img/지도2.png" alt="매장 지도" draggable="false">
-                <span class="store-map-hint">드래그하여 이동 · 휠로 확대/축소</span>
-                <div class="store-map-controls">
-                    <button type="button" class="map-zoom-in" aria-label="지도 확대">+</button>
-                    <button type="button" class="map-zoom-out" aria-label="지도 축소">−</button>
-                    <button type="button" class="map-zoom-reset" aria-label="지도 초기화">↺</button>
-                </div>
-            </div>
-        </div>
-    `;
-}
-        // 지도 드래그 및 확대/축소
-        function initInteractiveMaps() {
-            document.querySelectorAll('.store-map:not([data-map-ready])').forEach(map => {
-                const image = map.querySelector('img');
-                if (!image) return;
-
-                let scale = 1.2;
-                let offsetX = 0;
-                let offsetY = 0;
-                let pointerX = 0;
-                let pointerY = 0;
-                let startX = 0;
-                let startY = 0;
-                let dragging = false;
-
-                const applyTransform = () => {
-                    const maxX = map.clientWidth * (scale - 1) / 2;
-                    const maxY = map.clientHeight * (scale - 1) / 2;
-                    offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
-                    offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
-                    image.style.transform = `translate(-50%, -50%) translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
-                };
-
-                const zoom = (amount) => {
-                    scale = Math.max(1.2, Math.min(3, scale + amount));
-                    if (scale === 1.2) {
-                        offsetX = 0;
-                        offsetY = 0;
-                    }
-                    applyTransform();
-                };
-
-                map.querySelector('.map-zoom-in').addEventListener('click', () => zoom(0.25));
-                map.querySelector('.map-zoom-out').addEventListener('click', () => zoom(-0.25));
-                map.querySelector('.map-zoom-reset').addEventListener('click', () => {
-                    scale = 1.2;
-                    offsetX = 0;
-                    offsetY = 0;
-                    applyTransform();
+            list.innerHTML = items.map(store => '<button type="button" class="store-item" data-store-id="' + store.id + '" style="width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f0f0f0;"><span class="store-item-info"><strong>' + escapeHTML(store.name) + '</strong><p>' + escapeHTML(store.address) + '</p><p><a href="tel:' + escapeHTML(store.phone) + '">' + escapeHTML(store.phone) + '</a></p></span></button>').join('');
+            list.querySelectorAll('[data-store-id]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const store = stores.find(item => item.id === button.dataset.storeId);
+                    list.querySelectorAll('.store-item').forEach(item => item.classList.remove('active'));
+                    button.classList.add('active');
+                    selectedStoreId = store.id;
+                    const detail = document.getElementById(detailId);
+                    detail.className = 'store-right';
+                    detail.innerHTML = mapMarkup(store);
+                    showStoreOnMap(store);
                 });
-
-                map.addEventListener('wheel', event => {
-                    event.preventDefault();
-                    zoom(event.deltaY < 0 ? 0.2 : -0.2);
-                }, { passive: false });
-
-                map.addEventListener('pointerdown', event => {
-                    if (event.target.closest('.store-map-controls')) return;
-                    dragging = true;
-                    pointerX = event.clientX;
-                    pointerY = event.clientY;
-                    startX = offsetX;
-                    startY = offsetY;
-                    map.classList.add('is-dragging');
-                    map.setPointerCapture(event.pointerId);
-                });
-
-                map.addEventListener('pointermove', event => {
-                    if (!dragging) return;
-                    offsetX = startX + event.clientX - pointerX;
-                    offsetY = startY + event.clientY - pointerY;
-                    applyTransform();
-                });
-
-                const stopDragging = () => {
-                    dragging = false;
-                    map.classList.remove('is-dragging');
-                };
-                map.addEventListener('pointerup', stopDragging);
-                map.addEventListener('pointercancel', stopDragging);
-                map.addEventListener('lostpointercapture', stopDragging);
-
-                map.dataset.mapReady = 'true';
-                applyTransform();
             });
         }
 
-        initInteractiveMaps();
-
-        document.querySelectorAll('#storeList input[name="store"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                document.querySelectorAll('#storeList .store-item').forEach(item => item.classList.remove('active'));
-                this.closest('.store-item').classList.add('active');
-                document.getElementById('storeDetail').innerHTML = renderDetail(stores[this.value]);
-                initInteractiveMaps();
-                document.getElementById('orderBtn').disabled = false;
+        function showStoreOnMap(store) {
+            if (!naverReady || !window.naver || !naver.maps || !naver.maps.Service) return;
+            const mapEl = document.getElementById('naverMap');
+            if (!mapEl) return;
+            if (!naverMap) {
+                naverMap = new naver.maps.Map(mapEl, { center:new naver.maps.LatLng(37.5665,126.9780), zoom:15, zoomControl:true, zoomControlOptions:{ position:naver.maps.Position.TOP_RIGHT } });
+            } else {
+                naverMap.setSize(new naver.maps.Size(mapEl.clientWidth, mapEl.clientHeight));
+            }
+            naver.maps.Service.geocode({ query:store.address }, function(status, response) {
+                if (status !== naver.maps.Service.Status.OK || !response.v2.addresses.length) {
+                    mapEl.innerHTML = '<div class="store-map-placeholder"><strong class="store-map-error">주소 위치를 확인하지 못했습니다.</strong><p>주소 정보를 다시 확인해 주세요.</p></div>';
+                    return;
+                }
+                const point = response.v2.addresses[0];
+                const position = new naver.maps.LatLng(Number(point.y), Number(point.x));
+                naverMap.setCenter(position);
+                if (naverMarker) naverMarker.setMap(null);
+                naverMarker = new naver.maps.Marker({ position:position, map:naverMap, title:store.name });
+                mapEl.classList.add('naver-ready');
             });
-        });
+        }
 
-        document.getElementById('orderBtn').addEventListener('click', () => {
-            alert('선택한 매장으로 포장 주문을 진행합니다.');
-        });
+        function loadNaverMap() {
+            if (!NAVER_MAP_CLIENT_ID || NAVER_MAP_CLIENT_ID === 'YOUR_CLIENT_ID') return;
+            const sdk = document.createElement('script');
+            sdk.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(NAVER_MAP_CLIENT_ID) + '&submodules=geocoder';
+            sdk.onload = () => { naverReady = !!(window.naver && naver.maps && naver.maps.Service); if (selectedStoreId) showStoreOnMap(stores.find(s => s.id === selectedStoreId)); };
+            sdk.onerror = () => console.error('네이버 지도 API를 불러오지 못했습니다. Client ID와 웹 서비스 URL을 확인해 주세요.');
+            document.head.appendChild(sdk);
+        }
 
-        document.getElementById('nameSearchBtn').addEventListener('click', () => {
+        tabs.forEach(tab => tab.addEventListener('click', () => {
+            tabs.forEach(item => { item.classList.remove('active'); item.setAttribute('aria-selected','false'); });
+            panels.forEach(panel => panel.classList.remove('active'));
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected','true');
+            document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+            if (selectedStoreId) {
+                const selected = stores.find(store => store.id === selectedStoreId);
+                if (selected) showStoreOnMap(selected);
+            }
+        }));
+
+        function updateRegionList() {
+            const sido = document.getElementById('storeSido').value;
+            const sigungu = document.getElementById('storeSigungu').value;
+            const results = stores.filter(store => (!sido || store.sido === sido) && (!sigungu || store.sigungu === sigungu));
+            renderList('regionStoreList', results, 'regionCount', 'regionDetail');
+        }
+        document.getElementById('storeSido').addEventListener('change', function() {
+            const area = this.value;
+            const districts = [...new Set(stores.filter(store => !area || store.sido === area).map(store => store.sigungu))];
+            document.getElementById('storeSigungu').innerHTML = '<option value="">시/군/구 전체</option>' + districts.map(name => '<option value="' + escapeHTML(name) + '">' + escapeHTML(name) + '</option>').join('');
+            updateRegionList();
+        });
+        document.getElementById('storeSigungu').addEventListener('change', updateRegionList);
+
+        function searchByName() {
             const keyword = document.getElementById('storeNameInput').value.trim();
-            const listEl = document.getElementById('nameStoreList');
-            const msgEl = document.getElementById('nameListMsg');
-            const detailEl = document.getElementById('nameDetail');
-            const orderBtn = document.getElementById('orderBtnName');
+            const results = keyword ? stores.filter(store => store.name.includes(keyword) || store.address.includes(keyword)) : [];
+            renderList('nameStoreList', results, 'nameCount', 'nameDetail');
+        }
+        document.getElementById('nameSearchBtn').addEventListener('click', searchByName);
+        document.getElementById('storeNameInput').addEventListener('keydown', event => { if (event.key === 'Enter') searchByName(); });
 
-            if (!keyword) {
-                msgEl.style.display = 'block';
-                msgEl.textContent = '매장명을 입력하여 검색해 주세요.';
-                listEl.style.display = 'none';
-                detailEl.className = 'store-right empty';
-                detailEl.textContent = '매장을 선택해 주세요.';
-                orderBtn.disabled = true;
-                return;
-            }
-
-            const results = Object.entries(stores).filter(([key, s]) => s.name.includes(keyword));
-            if (results.length === 0) {
-                msgEl.style.display = 'block';
-                msgEl.textContent = '검색 결과가 없습니다.';
-                listEl.style.display = 'none';
-                detailEl.className = 'store-right empty';
-                detailEl.textContent = '매장을 선택해 주세요.';
-                orderBtn.disabled = true;
-                return;
-            }
-
-            msgEl.style.display = 'none';
-            listEl.style.display = 'block';
-            listEl.innerHTML = results.map(([key, s]) => `
-                <label class="store-item">
-                    <input type="radio" name="storeName" value="${key}">
-                    <div class="store-item-info">
-                        <strong>${s.name}</strong>
-                    </div>
-                </label>
-            `).join('');
-
-            listEl.querySelectorAll('input').forEach(radio => {
-                radio.addEventListener('change', function() {
-                    listEl.querySelectorAll('.store-item').forEach(i => i.classList.remove('active'));
-                    this.closest('.store-item').classList.add('active');
-                    detailEl.className = 'store-right';
-                    detailEl.innerHTML = renderDetail(stores[this.value]);
-                    initInteractiveMaps();
-                    orderBtn.disabled = false;
-                });
-            });
+        document.getElementById('nearbyLocationBtn').addEventListener('click', () => {
+            const message = document.getElementById('nearbyMessage');
+            if (!navigator.geolocation) { message.textContent = '이 브라우저에서는 위치 확인을 지원하지 않습니다.'; return; }
+            message.textContent = '현재 위치를 확인하고 있습니다. 실제 주변 매장 정렬은 실제 매장 위치 데이터 연결 후 사용할 수 있습니다.';
+            navigator.geolocation.getCurrentPosition(
+                position => { message.textContent = '현재 위치 확인 완료. 위도 ' + position.coords.latitude.toFixed(4) + ', 경도 ' + position.coords.longitude.toFixed(4) + ' — 매장 좌표 데이터 연결 후 가까운 순서로 표시할 수 있습니다.'; },
+                () => { message.textContent = '위치 권한을 허용해야 현재 위치를 확인할 수 있습니다.'; },
+                { enableHighAccuracy:true, timeout:10000 }
+            );
         });
 
-      document.getElementById('orderBtnName').addEventListener('click', () => {
-    if (!document.getElementById('orderBtnName').disabled) {
-        alert('선택한 매장으로 포장 주문을 진행합니다.');
-    }
-});
+        renderList('regionStoreList', stores, 'regionCount', 'regionDetail');
+        loadNaverMap();
     </script>
+
 </body>
 </html>
